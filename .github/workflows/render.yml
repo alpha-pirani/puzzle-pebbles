@@ -1,0 +1,41 @@
+name: Render upcoming Shorts
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: render-shorts
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the videos made before
+        run: |
+          if git fetch --depth 1 origin videos; then git worktree add --detach prev FETCH_HEAD; else mkdir prev; fi
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          sh setup.sh
+
+      - name: Render the next Shorts
+        run: python3 ci_render.py --prev prev --out site
+
+      - name: Save them on the videos branch
+        run: |
+          cd site
+          git init -q -b videos
+          git config user.name "puzzle-pebbles-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Upcoming Shorts $(date -u +%F)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" videos
