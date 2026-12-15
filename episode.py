@@ -106,18 +106,19 @@ def metadata(n):
 
 # ---------------------------------------------------------------- schedule
 def release_dates(cfg, count, series="odd-one-out"):
-    """The first `count` release moments of a series (aware datetimes in UTC)."""
+    """The first `count` release moments of a series (aware datetimes in UTC).
+    A series releases on its weekdays from `from` (or `first_release`), plus any one-off dates in `extra`."""
     sc = cfg["series"][series]
     tz = ZoneInfo(cfg["release_timezone"])
     hh, mm = (int(x) for x in sc.get("release_time", cfg["release_time"]).split(":"))
-    day = dt.date.fromisoformat(sc["first_release"])
+    day = dt.date.fromisoformat(sc.get("from", sc["first_release"]))
     wanted = {d.lower()[:3] for d in sc["days"]}
-    out = []
-    while len(out) < count:
+    days = {dt.date.fromisoformat(d) for d in sc.get("extra", [])}
+    while len(days) < count:
         if day.strftime("%a").lower() in wanted:
-            out.append(dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz).astimezone(dt.timezone.utc))
+            days.add(day)
         day += dt.timedelta(days=1)
-    return out
+    return [dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz).astimezone(dt.timezone.utc) for d in sorted(days)][:count]
 
 
 def release_date(n, cfg, series="odd-one-out"):

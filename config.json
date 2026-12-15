@@ -6,8 +6,63 @@
   "privacy": "public",
   "youtube_category_id": 27,
   "series": {
-    "odd-one-out": {"title": "Find the Odd One Out", "format": "short", "days": ["Mon", "Wed", "Fri"], "first_release": "2026-12-16"},
-    "count-it": {"title": "Count It!", "format": "short", "days": ["Tue", "Thu", "Sat"], "first_release": "2026-12-17"},
-    "marathon": {"title": "Puzzle Marathon", "format": "long", "days": ["Sun"], "first_release": "2026-12-20", "release_time": "09:00"}
+    "odd-one-out": {
+      "title": "Find the Odd One Out",
+      "format": "short",
+      "days": [
+        "Mon",
+        "Thu"
+      ],
+      "first_release": "2026-12-16",
+      "extra": [
+        "2026-12-16",
+        "2026-12-19"
+      ],
+      "from": "2026-12-21"
+    },
+    "count-it": {
+      "title": "Count It!",
+      "format": "short",
+      "days": [
+        "Tue",
+        "Fri"
+      ],
+      "first_release": "2026-12-17",
+      "extra": [
+        "2026-12-17"
+      ],
+      "from": "2026-12-22"
+    },
+    "what-comes-next": {
+      "title": "What Comes Next?",
+      "format": "short",
+      "days": [
+        "Wed",
+        "Sat"
+      ],
+      "first_release": "2026-12-18",
+      "extra": [
+        "2026-12-18"
+      ],
+      "from": "2026-12-23"
+    },
+    "marathon": {
+      "title": "Puzzle Marathon",
+      "format": "long",
+      "days": [
+        "Sun"
+      ],
+      "first_release": "2026-12-20",
+      "release_time": "09:00"
+    },
+    "playtime": {
+      "title": "Pebble and Msto Playtime",
+      "format": "long",
+      "days": [
+        "Tue"
+      ],
+      "first_release": "2026-12-22",
+      "release_time": "09:00"
+    }
   }
 }

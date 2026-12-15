@@ -27,11 +27,15 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 
 ## Schedule (config.json)
 
-- Find the Odd One Out (Short): Monday, Wednesday, Friday at 11:00 New York time (19:00 Baghdad in winter).
-- Count It! (Short): Tuesday, Thursday, Saturday at 11:00 New York time.
+- Find the Odd One Out (Short): Monday, Thursday at 11:00 New York time (19:00 Baghdad in winter).
+- Count It! (Short): Tuesday, Friday at 11:00 New York time.
+- What Comes Next? (Short): Wednesday, Saturday at 11:00 New York time.
+  (No series is ever on two days in a row. The first week has a few one-off dates, see `extra` in config.json.)
 - Puzzle Marathon (about 7 minutes, 16:9): Sunday at 09:00 New York time.
+- Pebble and Msto Playtime (about 6.5 minutes, 16:9, six games): Tuesday at 09:00 New York time,
+  two hours before that day's Short.
 - Videos go up a day or more early and stay private until release, so Khara can stop one in YouTube Studio.
-- Each series counts its own episodes from its `first_release`.
+- Each series counts its own episodes from its first release (`from`/`extra` in config.json).
 
 ## Rules that never change
 
