@@ -22,7 +22,7 @@ Stills for checking: `python3 render.py still stills 1.6 9.4 25.6`.
   before), writes the YouTube title, description and tags, and works out the release dates.
 - `make_short.py`: renders one episode: `python3 make_short.py --episode 7` or `--next`; `--stills` for check images.
 - `config.json`: release days, time and time zone. `published.json`: episodes already sent to YouTube.
-- `setup.sh`: one-time setup on a new machine. `AUTOMATION.md`: what the daily scheduled task does.
+- `setup.sh`: one-time setup on a new machine. `ci_render.py` + `.github/workflows/render.yml`: the GitHub Action that renders upcoming Shorts. `AUTOMATION.md`: how the automatic uploads work.
 
 ## Current characters (lifelike look)
 
