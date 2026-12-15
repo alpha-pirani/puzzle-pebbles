@@ -1,16 +1,13 @@
 {
   "channel": "Puzzle Pebbles",
-  "series": "odd-one-out",
-  "first_release": "2026-12-21",
-  "release_days": [
-    "Mon",
-    "Wed",
-    "Fri"
-  ],
-  "release_time": "15:00",
+  "youtube_channel_id": "UCXz8SVTtE7r3RTsmi6ktwZQ",
+  "release_time": "11:00",
   "release_timezone": "America/New_York",
-  "review_hours_before_release": 20,
   "privacy": "public",
   "youtube_category_id": 27,
-  "youtube_channel_id": "UCXz8SVTtE7r3RTsmi6ktwZQ"
+  "series": {
+    "odd-one-out": {"title": "Find the Odd One Out", "format": "short", "days": ["Mon", "Wed", "Fri"], "first_release": "2026-12-16"},
+    "count-it": {"title": "Count It!", "format": "short", "days": ["Tue", "Thu", "Sat"], "first_release": "2026-12-17"},
+    "marathon": {"title": "Puzzle Marathon", "format": "long", "days": ["Sun"], "first_release": "2026-12-20", "release_time": "09:00"}
+  }
 }

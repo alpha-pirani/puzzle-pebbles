@@ -4,12 +4,12 @@ Two parts work together. Nobody has to do anything by hand.
 
 ## 1. GitHub makes the videos (`.github/workflows/render.yml`)
 
-Every day at 05:17 UTC a GitHub Action runs `ci_render.py`. It renders every "Find the Odd One Out" Short
-released in the next 9 days (each one only once), and saves them on the `videos` branch with `index.json`
-(title, description, tags, release time for each episode). Public links:
+Every day at 05:17 UTC a GitHub Action runs `ci_render.py`. It renders every video released in the next
+8 days (each one only once), and saves them on the `videos` branch with `index.json` (series, title,
+description, tags, release time for each episode). Public links:
 
 - `https://raw.githubusercontent.com/alpha-pirani/puzzle-pebbles/videos/index.json`
-- `https://raw.githubusercontent.com/alpha-pirani/puzzle-pebbles/videos/epNNN.mp4`
+- `https://raw.githubusercontent.com/alpha-pirani/puzzle-pebbles/videos/<series>-NNN.mp4`
 
 It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 
@@ -27,9 +27,11 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 
 ## Schedule (config.json)
 
-- Release days: Monday, Wednesday, Friday at 15:00 New York time (23:00 Baghdad in winter).
-- Videos go up a few days early and stay private until release, so Khara can stop one in YouTube Studio.
-- Episode numbers count release days from `first_release`.
+- Find the Odd One Out (Short): Monday, Wednesday, Friday at 11:00 New York time (19:00 Baghdad in winter).
+- Count It! (Short): Tuesday, Thursday, Saturday at 11:00 New York time.
+- Puzzle Marathon (about 7 minutes, 16:9): Sunday at 09:00 New York time.
+- Videos go up a day or more early and stay private until release, so Khara can stop one in YouTube Studio.
+- Each series counts its own episodes from its `first_release`.
 
 ## Rules that never change
 

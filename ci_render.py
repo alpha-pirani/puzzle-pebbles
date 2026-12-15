@@ -1,6 +1,6 @@
-"""Render the upcoming Shorts for the GitHub Action and write index.json.
+"""Render the upcoming videos of every series for the GitHub Action and write index.json.
 
-  python3 ci_render.py --prev prev --out site [--days-ahead 9] [--keep-days 10]
+  python3 ci_render.py --prev prev --out site [--days-ahead 8] [--keep-days 7]
 
 Episodes released from `keep-days` ago up to `days-ahead` from now are kept in the output folder.
 A video already in the previous output (`--prev`) is reused, so each episode is rendered once.
@@ -16,43 +16,46 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import episode  # noqa: E402
 import make_short  # noqa: E402
+import series  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prev", default="prev")
     ap.add_argument("--out", default="site")
-    ap.add_argument("--days-ahead", type=float, default=9)
-    ap.add_argument("--keep-days", type=float, default=10)
+    ap.add_argument("--days-ahead", type=float, default=8)
+    ap.add_argument("--keep-days", type=float, default=7)
     a = ap.parse_args()
     cfg = episode.load_config()
     now = dt.datetime.now(dt.timezone.utc)
     os.makedirs(a.out, exist_ok=True)
+    workers = max(2, os.cpu_count() or 2)
     index = []
-    n = 1
-    while True:
-        when = episode.release_date(n, cfg)
-        if when > now + dt.timedelta(days=a.days_ahead):
-            break
-        if when >= now - dt.timedelta(days=a.keep_days):
-            name = "ep%03d.mp4" % n
-            old = os.path.join(a.prev, name)
-            if os.path.exists(old):
-                shutil.copy(old, os.path.join(a.out, name))
-                print("reused", name)
-            else:
-                final, _ = make_short.build(n, os.path.join(a.out, "_work"))
-                shutil.move(final, os.path.join(a.out, name))
-                print("rendered", name)
-            meta = episode.metadata(n)
-            meta.update(video=name, publish_at_utc=when.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        bytes=os.path.getsize(os.path.join(a.out, name)))
-            index.append(meta)
-        n += 1
-    shutil.rmtree(os.path.join(a.out, "_work"), ignore_errors=True)
+    for sid in cfg["series"]:
+        n = 1
+        while True:
+            when = episode.release_date(n, cfg, sid)
+            if when > now + dt.timedelta(days=a.days_ahead):
+                break
+            if when >= now - dt.timedelta(days=a.keep_days):
+                name = series.stem(sid, n) + ".mp4"
+                old = os.path.join(a.prev, name)
+                if os.path.exists(old):
+                    shutil.copy(old, os.path.join(a.out, name))
+                    print("reused", name, flush=True)
+                else:
+                    make_short.build(sid, n, a.out, workers)
+                    print("rendered", name, flush=True)
+                meta = series.metadata(sid, n)
+                meta.update(video=name, publish_at_utc=when.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            format=cfg["series"][sid]["format"], bytes=os.path.getsize(os.path.join(a.out, name)))
+                index.append(meta)
+            n += 1
+    index.sort(key=lambda m: m["publish_at_utc"])
     with open(os.path.join(a.out, "index.json"), "w") as f:
         json.dump(dict(updated_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"), channel_id=cfg.get("youtube_channel_id"),
-                       episodes=index), f, ensure_ascii=False, indent=2)
+                       category_id=cfg.get("youtube_category_id"), privacy=cfg.get("privacy"), episodes=index),
+                  f, ensure_ascii=False, indent=2)
     print(len(index), "episodes in index.json")
 
 

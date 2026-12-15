@@ -95,22 +95,23 @@ def metadata(n):
         r, c = divmod(L["odd"], L["n"])
         ans.append(f"Level {i + 1}: row {r + 1}, column {c + 1} ({CLUES.get(L['odd_type'], 'different')})")
     lines += ["Answers for grown-ups:"] + ans
-    lines += ["", "New puzzles every week on Puzzle Pebbles.", "",
+    lines += ["", "New puzzles every day on Puzzle Pebbles.", "",
               "#shorts #oddoneout #puzzlesforkids #kidsgames #brainteasers"]
     tags = ["odd one out", "find the odd one out", "spot the odd one out", "puzzles for kids", "kids puzzle",
             "picture puzzle", "visual puzzle", "brain teasers for kids", "preschool games", "kindergarten games",
             "kids games", "puzzle pebbles", "pebble"] + [PLURAL[L["kind"]] + " puzzle" for L in levels]
-    return dict(episode=n, title=title[:100], description="\n".join(lines), tags=tags,
+    return dict(series="odd-one-out", episode=n, title=title[:100], description="\n".join(lines), tags=tags,
                 levels=[dict(kind=L["kind"], odd=L["odd_type"], answer=a) for L, a in zip(levels, ans)])
 
 
 # ---------------------------------------------------------------- schedule
-def release_dates(cfg, count):
-    """The first `count` release moments (aware datetimes in UTC)."""
+def release_dates(cfg, count, series="odd-one-out"):
+    """The first `count` release moments of a series (aware datetimes in UTC)."""
+    sc = cfg["series"][series]
     tz = ZoneInfo(cfg["release_timezone"])
-    hh, mm = (int(x) for x in cfg["release_time"].split(":"))
-    day = dt.date.fromisoformat(cfg["first_release"])
-    wanted = {d.lower()[:3] for d in cfg["release_days"]}
+    hh, mm = (int(x) for x in sc.get("release_time", cfg["release_time"]).split(":"))
+    day = dt.date.fromisoformat(sc["first_release"])
+    wanted = {d.lower()[:3] for d in sc["days"]}
     out = []
     while len(out) < count:
         if day.strftime("%a").lower() in wanted:
@@ -119,15 +120,15 @@ def release_dates(cfg, count):
     return out
 
 
-def release_date(n, cfg):
-    return release_dates(cfg, n)[n - 1]
+def release_date(n, cfg, series="odd-one-out"):
+    return release_dates(cfg, n, series)[n - 1]
 
 
-def next_episode_after(now_utc, cfg, lead_hours=20):
-    """The first episode whose release is at least `lead_hours` after now (so there is time to review it)."""
+def next_episode_after(now_utc, cfg, lead_hours=20, series="odd-one-out"):
+    """The first episode whose release is at least `lead_hours` after now."""
     n = 1
     while True:
-        when = release_date(n, cfg)
+        when = release_date(n, cfg, series)
         if when >= now_utc + dt.timedelta(hours=lead_hours):
             return n, when
         n += 1

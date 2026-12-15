@@ -20,7 +20,9 @@ Stills for checking: `python3 render.py still stills 1.6 9.4 25.6`.
   ice cream, chick, umbrella, heart), each with odd versions sorted easy / medium / hard.
 - `episode.py`: picks the three levels of every episode (same number, same puzzle; no item repeats from the episode
   before), writes the YouTube title, description and tags, and works out the release dates.
-- `make_short.py`: renders one episode: `python3 make_short.py --episode 7` or `--next`; `--stills` for check images.
+- `count.py`: the Count It! Shorts. `marathon.py`: the weekly Puzzle Marathon (1920x1080, about 7 minutes).
+- `series.py`: one entry point for all series. `make_short.py`: renders one episode:
+  `python3 make_short.py --series count-it --episode 7` (or `--next`; `--stills` for check images).
 - `config.json`: release days, time and time zone. `published.json`: episodes already sent to YouTube.
 - `setup.sh`: one-time setup on a new machine. `ci_render.py` + `.github/workflows/render.yml`: the GitHub Action that renders upcoming Shorts. `AUTOMATION.md`: how the automatic uploads work.
 

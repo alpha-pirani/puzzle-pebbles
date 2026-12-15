@@ -251,50 +251,38 @@ def set_levels(levels):
     """Swap in a new episode's three levels (see episode.py)."""
     LEVELS[:] = levels
 
-def draw_level(cr, L, t, start, register):
-    T = L["T"]; dur = level_len(L); n = L["n"]
-    t_reveal = 1.2 + T; t_out = dur - 0.45
-    # card slide
+DRAW_BG = True  # the long landscape video draws its own background
+
+SLIDE = 1150  # how far the card slides in and out (the landscape video needs more)
+
+def card_offset(t, t_out):
     if t < t_out:
-        off = (1 - out_back(t / 0.5, 1.4)) * 1150
-    else:
-        off = -in_back((t - t_out) / 0.45) * 1150
-    if register:
-        sfx(start + 0.0, "whoosh", 0.7, 0.4)
-        sfx(start + t_out, "whoosh_out", 0.6, -0.4)
-    background(cr, start + t)
-    # header
+        return (1 - out_back(t / 0.5, 1.4)) * SLIDE
+    return -in_back((t - t_out) / 0.45) * SLIDE
+
+def draw_header(cr, L, t, t_out, start, register):
     hk = popk(t, 0.15) * (1 - in_back((t - t_out) / 0.45) if t > t_out else 1)
     if register:
         sfx(start + 0.15, "pop", 0.8, -0.2)
     if hk > 0:
         cr.save(); cr.translate(540, 200); cr.scale(hk, hk)
         rrect(cr, -330, -55, 380, 110, 55); cr.set_source_rgb(*hexc(L["col"])); cr.fill()
-        text(cr, L["label"], -140, 0, 66, WHITE)
+        text(cr, L["label"], -140, 0, 66 if len(L["label"]) <= 7 else 58, WHITE)
         rrect(cr, 70, -55, 260, 110, 55); cr.set_source_rgb(*WHITE); cr.fill()
         text(cr, L["diff"], 200, 0, 56, hexc(L["col"]))
         cr.restore()
-    # instruction / found it
-    if t < t_reveal + 0.15:
-        k = popk(t, 0.3)
-        text(cr, "Find the odd one!", 495, 340, 82, NAVY, scale=k)
-    else:
-        k = popk(t, t_reveal + 0.15) * (1 - in_back((t - t_out) / 0.45) if t > t_out else 1)
-        text(cr, "FOUND IT!", 480, 340, 104, GREEN, outline=WHITE, ow=16, scale=k)
-    # card group
-    cr.save(); cr.translate(off, 0)
-    x, y, w, h = CARD
-    found = t >= t_reveal
-    ocx, ocy, cs = cell_center(L, L["odd"])
-    # Pebble peeking over the card (drawn before the card so the card hides its lower half)
+
+def draw_peek(cr, t, start, t_reveal, target, register):
+    """Pebble peeking over the card: idle, searching with the lens, then cheering at the answer."""
     PX, PY, PS = 900, 426, 1.0
+    found = t >= t_reveal
     jump = 0.0
     if found:
         jt = t - t_reveal - 0.3
         jump = max(0.0, 4 * 80 * (jt / 0.5) * (1 - jt / 0.5)) if 0 < jt < 0.5 else 0.0
     peek = out_back((t - 0.35) / 0.5) if t > 0.35 else 0
     if found:
-        dx, dy = ocx - PX, ocy - PY
+        dx, dy = target[0] - PX, target[1] - PY
         d = math.hypot(dx, dy) or 1
         look = (dx / d, dy / d)
     else:
@@ -307,7 +295,6 @@ def draw_level(cr, L, t, start, register):
         mood = "surprise" if t - t_reveal < 0.3 else "cheer"
     cheering = found and t - t_reveal >= 0.3
     pebble2(cr, PX, PY + (1 - peek) * 170 - jump, PS, start + t, mood, look, "up" if cheering else "none", lens, shadow=False)
-    # thought bubble while searching
     bk = popk(t, 1.3, 0.3) if t < t_reveal else 0.0
     if bk > 0:
         cr.save(); cr.translate(735, 418); cr.scale(bk, bk)
@@ -319,10 +306,66 @@ def draw_level(cr, L, t, start, register):
     if register:
         sfx(start + 0.35, "pebble_bip", 0.8, 0.6)
         sfx(start + 1.0, "pebble_hmm", 0.9, 0.6)
-    # card
+    return peek, cheering, PX, PS
+
+def draw_hands(cr, peek, cheering, PX, PS):
+    if peek > 0.6 and not cheering:
+        y_edge = CARD[1] + 4 + (1 - peek) * 170
+        hand(cr, PX - 66, y_edge, PS); hand(cr, PX + 64, y_edge, PS)
+
+def draw_card(cr):
+    x, y, w, h = CARD
     cr.set_source_rgba(0.1, 0.2, 0.35, 0.12); rrect(cr, x, y + 14, w, h, 52); cr.fill()
     cr.set_source_rgb(1, 1, 1); rrect(cr, x, y, w, h, 52); cr.fill()
-    # items
+
+def draw_timer(cr, t, T, t_reveal, t_out, start, register):
+    found = t >= t_reveal
+    tk = popk(t, 0.9) * (1 - in_back((t - t_out) / 0.45) if t > t_out else 1)
+    if tk > 0:
+        tl = clamp((t - 1.2) / T)
+        remain = max(0, math.ceil(T - (t - 1.2))) if t >= 1.2 else T
+        cr.save(); cr.translate(540, 1440); cr.scale(tk, tk)
+        bx, bw = -330, 720
+        rrect(cr, bx, -22, bw, 44, 22); cr.set_source_rgb(*hexc("#DCE6F2")); cr.fill()
+        fw = bw * (1 - tl)
+        if fw > 2 and not found:
+            col = hexc("#4CD964") if tl < 0.5 else (hexc("#FFC233") if tl < 0.8 else hexc("#FF4D5E"))
+            rrect(cr, bx, -22, max(fw, 44), 44, 22); cr.set_source_rgb(*col); cr.fill()
+        wob = 0.08 * math.sin(t * 20) if (1.2 < t < t_reveal and T - (t - 1.2) < 3) else 0
+        cr.save(); cr.translate(-400, 0); cr.rotate(wob)
+        cr.set_source_rgb(*NAVY); cr.arc(0, 0, 58, 0, 2 * math.pi); cr.fill()
+        if found:
+            cr.set_source_rgb(*GREEN); cr.arc(0, 0, 58, 0, 2 * math.pi); cr.fill()
+            cr.set_source_rgb(1, 1, 1); cr.set_line_width(12); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+            cr.move_to(-22, 2); cr.line_to(-6, 18); cr.line_to(24, -16); cr.stroke()
+        else:
+            text(cr, str(remain), 0, 0, 64, WHITE)
+        cr.restore(); cr.restore()
+    if register:
+        for s_ in range(T):
+            last3 = T - s_ <= 3
+            sfx(start + 1.2 + s_, "tick_hi" if last3 else "tick", 0.75 if last3 else 0.55, -0.6)
+
+def draw_level(cr, L, t, start, register):
+    T = L["T"]; dur = level_len(L); n = L["n"]
+    t_reveal = 1.2 + T; t_out = dur - 0.45
+    off = card_offset(t, t_out)
+    if register:
+        sfx(start + 0.0, "whoosh", 0.7, 0.4)
+        sfx(start + t_out, "whoosh_out", 0.6, -0.4)
+    if DRAW_BG:
+        background(cr, start + t)
+    draw_header(cr, L, t, t_out, start, register)
+    if t < t_reveal + 0.15:
+        text(cr, "Find the odd one!", 495, 340, 82, NAVY, scale=popk(t, 0.3))
+    else:
+        k = popk(t, t_reveal + 0.15) * (1 - in_back((t - t_out) / 0.45) if t > t_out else 1)
+        text(cr, "FOUND IT!", 480, 340, 104, GREEN, outline=WHITE, ow=16, scale=k)
+    cr.save(); cr.translate(off, 0)
+    found = t >= t_reveal
+    ocx, ocy, cs = cell_center(L, L["odd"])
+    peek, cheering, PX, PS = draw_peek(cr, t, start, t_reveal, (ocx, ocy), register)
+    draw_card(cr)
     for idx in range(n * n):
         cx, cy, cs = cell_center(L, idx)
         t_in = 0.5 + 0.7 * idx / (n * n)
@@ -345,11 +388,7 @@ def draw_level(cr, L, t, start, register):
         else:
             draw_item(cr, L, idx, 0, 0, cs * 0.86)
         cr.restore()
-    # Pebble's hands gripping the card edge
-    if peek > 0.6 and not cheering:
-        y_edge = CARD[1] + 4 + (1 - peek) * 170
-        hand(cr, PX - 66, y_edge, PS); hand(cr, PX + 64, y_edge, PS)
-    # reveal ring
+    draw_hands(cr, peek, cheering, PX, PS)
     if found:
         rp = out_cubic((t - t_reveal - 0.1) / 0.45)
         if rp > 0:
@@ -363,39 +402,15 @@ def draw_level(cr, L, t, start, register):
         sfx(start + t_reveal + 0.05, "sparkle", 0.6, (ocx - 540) / 700)
         sfx(start + t_reveal + 0.15, "pop_big", 0.7, 0.0)
     cr.restore()
-    # timer
-    tk = popk(t, 0.9) * (1 - in_back((t - t_out) / 0.45) if t > t_out else 1)
-    if tk > 0:
-        tl = clamp((t - 1.2) / T)
-        remain = max(0, math.ceil(T - (t - 1.2))) if t >= 1.2 else T
-        cr.save(); cr.translate(540, 1440); cr.scale(tk, tk)
-        bx, bw = -330, 720
-        rrect(cr, bx, -22, bw, 44, 22); cr.set_source_rgb(*hexc("#DCE6F2")); cr.fill()
-        fw = bw * (1 - tl)
-        if fw > 2:
-            col = hexc("#4CD964") if tl < 0.5 else (hexc("#FFC233") if tl < 0.8 else hexc("#FF4D5E"))
-            rrect(cr, bx, -22, max(fw, 44), 44, 22); cr.set_source_rgb(*col); cr.fill()
-        # clock bubble
-        wob = 0.08 * math.sin(t * 20) if (1.2 < t < t_reveal and T - (t - 1.2) < 3) else 0
-        cr.save(); cr.translate(-400, 0); cr.rotate(wob)
-        cr.set_source_rgb(*NAVY); cr.arc(0, 0, 58, 0, 2 * math.pi); cr.fill()
-        if found:
-            cr.set_source_rgb(*GREEN); cr.arc(0, 0, 58, 0, 2 * math.pi); cr.fill()
-            cr.set_source_rgb(1, 1, 1); cr.set_line_width(12); cr.set_line_cap(cairo.LINE_CAP_ROUND)
-            cr.move_to(-22, 2); cr.line_to(-6, 18); cr.line_to(24, -16); cr.stroke()
-        else:
-            text(cr, str(remain), 0, 0, 64, WHITE)
-        cr.restore(); cr.restore()
-    if register:
-        for s_ in range(T):
-            last3 = T - s_ <= 3
-            sfx(start + 1.2 + s_, "tick_hi" if last3 else "tick", 0.75 if last3 else 0.55, -0.6)
+    draw_timer(cr, t, T, t_reveal, t_out, start, register)
 
 def idx_seed(L):
     return L.get("seed", 0) * 7 + L["n"] * 13 + 5
 
 # ---------- intro / outro ----------
 INTRO = 2.7
+INTRO_LINES = [("FIND THE", 118), ("ODD ONE", 168), ("OUT!", 230)]
+OUTRO_LINES = ["How many", "did you find?"]
 OUTRO = 4.6
 
 def draw_intro(cr, t, start, register):
@@ -404,14 +419,15 @@ def draw_intro(cr, t, start, register):
     k1 = popk(t, 0.0, 0.25) * (1 - out)
     k2 = popk(t, 0.3, 0.3) * (1 - out)
     k3 = popk(t, 0.62, 0.38) * (1 - out)
-    text(cr, "FIND THE", 540, 560, 118, NAVY, scale=k1)
-    text(cr, "ODD ONE", 540, 730, 168, hexc("#FF9A2E"), outline=NAVY, ow=18, scale=k2, rot=-0.04)
-    text(cr, "OUT!", 540, 930, 230, hexc("#FF4D6D"), outline=NAVY, ow=22, scale=k3, rot=0.05)
+    (l1, s1), (l2, s2), (l3, s3) = INTRO_LINES
+    text(cr, l1, 540, 560, s1, NAVY, scale=k1)
+    text(cr, l2, 540, 730, s2, hexc("#FF9A2E"), outline=NAVY, ow=18, scale=k2, rot=-0.04)
+    text(cr, l3, 540, 930, s3, hexc("#FF4D6D"), outline=NAVY, ow=22, scale=k3, rot=0.05)
     kc = popk(t, 1.0) * (1 - out)
     if kc > 0:
         cr.save(); cr.translate(540, 1110); cr.scale(kc, kc)
         rrect(cr, -260, -55, 520, 110, 55); cr.set_source_rgb(*NAVY); cr.fill()
-        text(cr, "3 LEVELS", -70, 0, 60, WHITE)
+        text(cr, "%d LEVELS" % len(LEVELS), -70, 0, 60, WHITE)
         for i, c in enumerate(("#22C55E", "#FF9F1C", "#FF4D6D")):
             cr.set_source_rgb(*hexc(c)); cr.arc(135 + i * 40, 0, 14, 0, 2 * math.pi); cr.fill()
         cr.restore()
@@ -436,8 +452,8 @@ def draw_intro(cr, t, start, register):
 def draw_outro(cr, t, start, register):
     background(cr, start + t)
     k = popk(t, 0.05)
-    text(cr, "How many", 540, 430, 96, NAVY, scale=k)
-    text(cr, "did you find?", 540, 545, 96, NAVY, scale=popk(t, 0.15))
+    text(cr, OUTRO_LINES[0], 540, 430, 96, NAVY, scale=k)
+    text(cr, OUTRO_LINES[1], 540, 545, 96, NAVY, scale=popk(t, 0.15))
     for i, xs in enumerate((290, 540, 790)):
         ks = popk(t, 0.45 + 0.3 * i, 0.4)
         if ks > 0:
@@ -449,7 +465,7 @@ def draw_outro(cr, t, start, register):
     kk = popk(t, 1.55, 0.4)
     text(cr, "SUPER EYES!", 540, 1060, 128, hexc("#FF4D6D"), outline=WHITE, ow=20, scale=kk, rot=-0.03)
     confetti(cr, t, 1.6, 540, 1060, n=70, seed=99, spread=900)
-    text(cr, "New puzzles every week!", 540, 1215, 58, NAVY, scale=popk(t, 2.6), alpha=0.9)
+    text(cr, "New puzzles every day!", 540, 1215, 58, NAVY, scale=popk(t, 2.6), alpha=0.9)
     if t > 0.2:
         b = abs(math.sin((t - 0.2) * 5.0)) * 40 if t > 1.55 else 0
         pebble2(cr, 540, 1480 - b, 1.45, start + t, "cheer" if t > 1.55 else "idle", (0, -0.4), "up" if t > 1.55 else "side")
@@ -461,10 +477,13 @@ def draw_outro(cr, t, start, register):
         sfx(start + 2.6, "pebble_logo", 0.9, 0.0)
 
 # ---------- scenes ----------
+LEVEL_FN = None  # another series can swap in its own (draw function, length function)
+
 def build_scenes():
     scenes = [("intro", INTRO, lambda cr, t, s, reg: draw_intro(cr, t, s, reg))]
     for i, L in enumerate(LEVELS):
-        scenes.append(("level%d" % (i + 1), level_len(L), (lambda L: lambda cr, t, s, reg: draw_level(cr, L, t, s, reg))(L)))
+        draw_fn, len_fn = L.get("fn") or (draw_level, level_len)
+        scenes.append(("level%d" % (i + 1), len_fn(L), (lambda L, f: lambda cr, t, s, reg: f(cr, L, t, s, reg))(L, draw_fn)))
     scenes.append(("outro", OUTRO, lambda cr, t, s, reg: draw_outro(cr, t, s, reg)))
     return scenes
 
