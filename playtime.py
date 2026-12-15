@@ -1,4 +1,4 @@
-"""Pebble and Msto Playtime: the Tuesday long video, 1920x1080. Six little games the two friends play
+"""Pebble and Msto Playtime: the Wednesday long video, 1920x1080. Six little games the two friends play
 (hide and seek, pass the ball, copy the dance, balloon pop, where is the ball, build a tower).
 Every episode shuffles the games and changes what happens in them. Sound effects only: no voice, no music."""
 import math
@@ -815,7 +815,7 @@ def outro(cr, t, start, register):
     background(cr, start + t)
     k = R.popk(t, 0.05, 0.4)
     R.text(cr, "GREAT PLAYING!", 960, 250, 160, hexc("#FF4D6D"), outline=WHITE, ow=24, scale=k, rot=-0.03)
-    R.text(cr, "See you next Tuesday!", 960, 420, 80, NAVY, scale=R.popk(t, 0.6))
+    R.text(cr, "See you next Wednesday!", 960, 420, 80, NAVY, scale=R.popk(t, 0.6))
     R.text(cr, "A new Puzzle Short every day", 960, 530, 52, hexc("#5A6B7B"), scale=R.popk(t, 2.4))
     b = abs(math.sin(t * 4.0)) * 40 if t > 0.8 else 0
     peb(cr, 640, GY, 1.4, start + t, "cheer" if t > 0.8 else "idle", "up" if t > 0.8 else "wave", jump=b, wave=t * 9)
@@ -892,7 +892,7 @@ def metadata(n):
     desc = [f"Playtime #{n}: Pebble and Msto the fox play six games together: " + ", ".join(g["chapter"].lower() for g, _ in ROUNDS) + ".", "",
             "Count along, copy the dance moves and guess where the ball is. No talking and no music, just playful sounds. Made for kids ages 3 to 8.",
             "Pause any time to play along.", ""] + chapters + [
-            "", "New Playtime every Tuesday, a Puzzle Marathon every Sunday and a new puzzle Short every day on Puzzle Pebbles.", "",
+            "", "New Playtime every Wednesday, a Puzzle Marathon every Sunday and a new puzzle Short every day on Puzzle Pebbles.", "",
             "#kidsgames #hideandseek #playtime #counting #cartoonsforkids"]
     tags = ["kids games", "hide and seek for kids", "games for kids", "pebble and msto", "playtime for kids", "counting for kids",
             "copy the dance", "cups game for kids", "balloon pop for kids", "no talking videos for kids", "calm videos for toddlers",
