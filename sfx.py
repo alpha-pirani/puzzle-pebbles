@@ -169,3 +169,77 @@ def pebble_giggle():
     """Bubbly giggle: a run of short falling chirps."""
     parts = [(i * 0.085, chirp(1500 - 80 * i, 1250 - 80 * i, 0.06), 1 - 0.08 * i) for i in range(5)]
     return _place(parts, 0.5) * 0.55
+
+
+# ---------- Msto the fox: a warmer, lower, yippy voice (no words) ----------
+def _fox_voice(f, dur, harm=(1.0, 0.55, 0.4, 0.25, 0.15), env_k=None, breath=0.0):
+    t = _t(dur)
+    ph = _phase(f)
+    s = sum(a * np.sin((i + 1) * ph) for i, a in enumerate(harm))
+    if breath:
+        s = s + rng.normal(0, 1, len(t)) * breath
+    k = env_k if env_k is not None else 4.0 / dur
+    env = (1 - np.exp(-t * 500)) * np.exp(-t * k) * np.clip((dur - t) / 0.02, 0, 1)
+    return s * env
+
+
+def _yip(f0, f1, dur=0.13):
+    t = _t(dur)
+    f = f0 * (f1 / f0) ** (t / dur)
+    return _fox_voice(f, dur, breath=0.04) / 2.2
+
+
+def msto_yip():
+    """A sharp little 'yip!'"""
+    return _yip(950, 560, 0.13) * 0.8
+
+
+def msto_bip():
+    """Small friendly 'yap'."""
+    return _yip(640, 520, 0.09) * 0.55
+
+
+def msto_logo():
+    """Msto's signature: 'yip-yip-yoooo!' ending in a tiny happy howl."""
+    t = _t(0.42)
+    f = 520 + 520 * np.clip((t - 0.0) / 0.2, 0, 1) ** 0.5 - 140 * np.clip((t - 0.2) / 0.22, 0, 1)
+    f = f * (1 + 0.025 * np.sin(2 * np.pi * 7 * t))
+    howl = _fox_voice(f, 0.42, harm=(1.0, 0.4, 0.2), env_k=3.0) / 1.6
+    return _place([(0.0, _yip(900, 650, 0.09), 0.9), (0.11, _yip(1000, 700, 0.09), 0.9), (0.24, howl, 0.9)], 0.7) * 0.65
+
+
+def msto_hmm():
+    """Curious low 'hmmm?' with a nasal edge."""
+    t = _t(0.6)
+    f = 210 + 20 * np.sin(np.pi * t / 0.6) + 120 * np.clip((t - 0.4) / 0.2, 0, 1) ** 2
+    ph = _phase(f * (1 + 0.015 * np.sin(2 * np.pi * 5 * t)))
+    s = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph)
+    env = np.sin(np.pi * np.clip(t / 0.6, 0, 1)) ** 0.7
+    return s * env / 1.8 * 0.5
+
+
+def msto_gasp():
+    """Quick surprised 'huh!'"""
+    t = _t(0.2)
+    f = 330 * (2.0 ** ((t / 0.2) ** 0.5))
+    s = _fox_voice(f, 0.2, harm=(1.0, 0.5, 0.3), env_k=7.0, breath=0.06)
+    return s / 1.8 * 0.6
+
+
+def msto_yay():
+    """Happy 'yip-yip-yaaay!'"""
+    t = _t(0.3)
+    f = 600 + 700 * (t / 0.3) ** 0.7
+    f = f * (1 + 0.02 * np.sin(2 * np.pi * 8 * t))
+    yay = _fox_voice(f, 0.3, harm=(1.0, 0.45, 0.25), env_k=3.0) / 1.7
+    return _place([(0.0, _yip(850, 600, 0.1), 0.8), (0.12, _yip(950, 650, 0.1), 0.8), (0.26, yay, 1.0)], 0.6) * 0.65
+
+
+def msto_giggle():
+    """Chuckle: 'heh-heh-heh-heh' short pulses."""
+    parts = []
+    for i in range(4):
+        t = _t(0.07)
+        f = 560 - 30 * i + 40 * (t / 0.07)
+        parts.append((i * 0.11, _fox_voice(f, 0.07, harm=(1.0, 0.5, 0.3), env_k=20.0, breath=0.05) / 2.0, 1 - 0.1 * i))
+    return _place(parts, 0.5) * 0.5

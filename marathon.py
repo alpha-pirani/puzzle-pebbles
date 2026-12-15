@@ -134,6 +134,11 @@ def level_scene(i):
         found = t >= t_reveal
         hop = max(0.0, math.sin(min(1, (t - t_reveal - 0.2) / 0.5) * math.pi)) * 50 if found else 0.0
         msto(cr, 1655, 640, 0.42, "happy" if found else "smile", start + t, hop)
+        if register:
+            R.sfx(start + 0.7, "msto_bip", 0.5, 0.6)
+            R.sfx(start + 1.2 + T * 0.5, "msto_hmm", 0.35, 0.6)
+            R.sfx(start + t_reveal + 0.12, "msto_gasp", 0.7, 0.6)
+            R.sfx(start + t_reveal + 0.4, "msto_yay", 0.8, 0.6)
         cr.save(); cr.translate(TX, TY); cr.scale(K, K)
         draw_fn(cr, L, t, start, register)
         cr.restore()
@@ -166,6 +171,7 @@ def intro(cr, t, start, register):
         R.sfx(start + 0.9, "pop3", 0.7, 0.0)
         R.sfx(start + 1.0, "pebble_logo", 1.0, -0.3)
         R.sfx(start + 1.15, "whoosh", 0.5, 0.4)
+        R.sfx(start + 1.4, "msto_logo", 1.0, 0.4)
         R.sfx(start + INTRO_LEN - 0.5, "whoosh_out", 0.6, 0.0)
 
 
@@ -187,6 +193,7 @@ def checkpoint(done, stage_name, col):
         if register:
             R.sfx(start + 0.05, "ding2", 0.9, 0.0); R.sfx(start + 0.1, "sparkle2", 0.7, 0.0)
             R.sfx(start + 0.3, "pebble_yay", 0.9, -0.3)
+            R.sfx(start + 0.55, "msto_yay", 0.9, 0.4)
             for i in range(3):
                 R.sfx(start + 0.5 + 0.2 * i, "pop%d" % (3 + i), 0.8, (i - 1) * 0.5)
     return ("check%02d" % done, CHECK_LEN, fn)
@@ -206,8 +213,11 @@ def outro(cr, t, start, register):
         R.sfx(start + 0.05, "pop_big", 0.7, 0.0)
         R.sfx(start + 0.8, "ding2", 0.9, 0.0); R.sfx(start + 0.85, "sparkle2", 0.7, 0.0)
         R.sfx(start + 0.9, "pebble_giggle", 0.9, -0.3)
+        R.sfx(start + 1.3, "msto_giggle", 0.9, 0.4)
+        R.sfx(start + 1.9, "msto_yay", 0.8, 0.4)
         R.sfx(start + 2.4, "pop3", 0.6, 0.0)
-        R.sfx(start + 3.4, "pebble_logo", 0.9, 0.0)
+        R.sfx(start + 3.4, "pebble_logo", 0.9, -0.3)
+        R.sfx(start + 3.75, "msto_logo", 0.9, 0.3)
 
 
 def build_scenes():

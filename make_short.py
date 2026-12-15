@@ -31,7 +31,8 @@ def sounds():
         "ding": sfx.ding(1046.5), "ding2": sfx.ding(1318.5),
         "sparkle": sfx.sparkle(seed=3), "sparkle2": sfx.sparkle(1.0, 22, seed=9),
     }
-    for name in ("pebble_logo", "pebble_bip", "pebble_hmm", "pebble_gasp", "pebble_yay", "pebble_giggle"):
+    for name in ("pebble_logo", "pebble_bip", "pebble_hmm", "pebble_gasp", "pebble_yay", "pebble_giggle",
+                 "msto_yip", "msto_bip", "msto_logo", "msto_hmm", "msto_gasp", "msto_yay", "msto_giggle"):
         S[name] = getattr(sfx, name)()
     for k in range(6):
         S["pop%d" % k] = sfx.pop(480 + 70 * k, 0.11)

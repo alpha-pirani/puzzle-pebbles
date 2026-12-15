@@ -232,6 +232,10 @@ def hide_round(rng):
             ev.append((ts + 0.12 + 0.25 * k, "tick", 0.5, -0.3))
         if c != hide:
             ev += [(ts + 1.4, "thump", 0.5, 0.0), (ts + 1.55, "pebble_hmm", 0.9, -0.3), (ts + 2.2, "whoosh_out", 0.3, 0.0)]
+    ev += [(0.35, "msto_yip", 0.6, 0.5), (1.4, "msto_bip", 0.4, 0.5), (2.6, "msto_giggle", 0.45, 0.2),
+           (t_found + 0.02, "msto_yip", 0.95, 0.3), (t_found + 0.7, "msto_yay", 0.9, 0.4), (t_found + 1.6, "msto_giggle", 0.8, 0.4)]
+    for i, c in enumerate(checks[:-1]):
+        ev.append((t_check + per * i + 1.7, "msto_giggle", 0.35, 0.2))
     ev += [(t_found, "thump", 0.6, 0.0), (t_found + 0.05, "pebble_gasp", 0.9, -0.2), (t_found + 0.1, "boing", 0.7, 0.3),
            (t_found + 0.2, "ding", 0.8, 0.0), (t_found + 0.25, "sparkle", 0.7, 0.0), (t_found + 0.5, "pebble_yay", 0.9, -0.3),
            (t_found + 0.9, "pebble_giggle", 0.8, 0.3)]
@@ -330,9 +334,11 @@ def ball_round(rng, N):
     for k in range(N):
         ts = t0 + k * D
         ev += [(ts, "whoosh", 0.5, -0.4 if k % 2 == 0 else 0.4), (ts + D, "pop2", 0.8, 0.5 if k % 2 == 0 else -0.5),
+               (ts + D + 0.05, "msto_yip" if k % 2 == 0 else "pebble_bip", 0.7, 0.5 if k % 2 == 0 else -0.5),
                (ts + D + 0.02, "cnt%d" % min(k, 11), 0.9, 0.0)]
     te = t0 + N * D
-    ev += [(te + 0.1, "ding2", 0.9, 0.0), (te + 0.15, "sparkle2", 0.7, 0.0), (te + 0.3, "pebble_yay", 0.9, -0.3), (te + 0.8, "pebble_giggle", 0.8, 0.3)]
+    ev += [(te + 0.1, "ding2", 0.9, 0.0), (te + 0.15, "sparkle2", 0.7, 0.0), (te + 0.3, "pebble_yay", 0.9, -0.3), (te + 0.5, "msto_yay", 0.9, 0.4), (te + 0.8, "pebble_giggle", 0.8, 0.3),
+           (te + 1.4, "msto_giggle", 0.8, 0.4)]
 
     def draw(cr, t, start):
         T = start + t
@@ -439,10 +445,12 @@ def dance_round(rng, L):
     for base, pan in ((t_m0, 0.5), (t_p0, -0.5)):
         for i, m in enumerate(seq):
             ts = base + i * D
-            ev += [(ts, "pop", 0.6, pan), (ts + 0.15, MOVE_SND[m], 0.8, pan), (ts + D - 0.3, "pop2", 0.4, pan)]
+            ev += [(ts, "pop", 0.6, pan), (ts + 0.15, MOVE_SND[m], 0.8, pan), (ts + D - 0.3, "pop2", 0.4, pan),
+                   (ts + 0.05, "msto_bip" if base == t_m0 else "pebble_bip", 0.6, pan),
+                   (ts + 0.75, "msto_yip" if base == t_p0 else "pebble_bip", 0.45, 0.5 if base == t_p0 else -0.4)]
             if m == "wiggle":
                 ev += [(ts + 0.3 + 0.22 * j, "pop%d" % (j % 4), 0.5, pan) for j in range(4)]
-    ev += [(t_p0 - 0.9, "pebble_hmm", 0.7, -0.3), (t_f0, "ding2", 0.9, 0.0), (t_f0 + 0.05, "sparkle2", 0.7, 0.0),
+    ev += [(t_p0 - 0.9, "pebble_hmm", 0.7, -0.3), (t_p0 - 0.6, "msto_bip", 0.6, 0.5), (t_f0 + 0.4, "msto_yay", 0.9, 0.4), (t_f0 + 1.5, "msto_giggle", 0.8, 0.4), (t_f0, "ding2", 0.9, 0.0), (t_f0 + 0.05, "sparkle2", 0.7, 0.0),
            (t_f0 + 0.2, "boing", 0.7, 0.0), (t_f0 + 0.2 + 0.6, "boing", 0.7, 0.0), (t_f0 + 0.3, "pebble_yay", 0.9, -0.3),
            (t_f0 + 0.9, "pebble_giggle", 0.8, 0.3)]
     px, mx = 600, 1380
@@ -501,9 +509,10 @@ def balloon_round(rng, N):
     for i in range(N):
         ev.append((0.5 + 0.12 * i, "pop%d" % (i % 6), 0.3, (xs[i] - 960) / 1000))
         tp = t0 + i * D
-        ev += [(tp + 0.05, "boing", 0.35, -0.3), (tp + 0.65, "pop_big", 0.7, (xs[i] - 960) / 1000), (tp + 0.68, "cnt%d" % min(i, 11), 0.9, 0.0)]
+        ev += [(tp + 0.05, "boing", 0.35, -0.3), (tp + 0.65, "pop_big", 0.7, (xs[i] - 960) / 1000), (tp + 0.68, "cnt%d" % min(i, 11), 0.9, 0.0), (tp + 0.8, "msto_yip", 0.5, 0.6)]
     te = t0 + N * D
-    ev += [(te + 0.1, "ding2", 0.9, 0.0), (te + 0.15, "sparkle2", 0.7, 0.0), (te + 0.3, "pebble_yay", 0.9, -0.3), (te + 0.8, "pebble_giggle", 0.8, 0.3)]
+    ev += [(te + 0.1, "ding2", 0.9, 0.0), (te + 0.15, "sparkle2", 0.7, 0.0), (te + 0.3, "pebble_yay", 0.9, -0.3), (te + 0.5, "msto_yay", 0.9, 0.4), (te + 0.8, "pebble_giggle", 0.8, 0.3),
+           (te + 1.5, "msto_giggle", 0.8, 0.4)]
 
     def draw(cr, t, start):
         T = start + t
@@ -567,7 +576,8 @@ def cups_round(rng, swaps, d):
           (1.25, "pebble_bip", 0.8, -0.3), (2.5, "thump", 0.6, 0.0)]
     for m in moves:
         ev += [(m[0], "whoosh", 0.35, 0.0), (m[0] + d * 0.9, "tick_hi", 0.5, 0.0)]
-    ev += [(t_ask, "pebble_hmm", 0.8, -0.3), (t_rev, "boing", 0.7, 0.0), (t_rev + 0.1, "pebble_gasp", 0.9, -0.2),
+    ev += [(t_ask, "pebble_hmm", 0.8, -0.3), (t_ask + 0.8, "msto_hmm", 0.6, 0.5), (1.3, "msto_bip", 0.5, 0.5),
+           (t_rev + 0.15, "msto_gasp", 0.8, 0.5), (t_rev + 0.5, "msto_yay", 0.9, 0.4), (t_rev + 1.5, "msto_giggle", 0.8, 0.4), (t_rev, "boing", 0.7, 0.0), (t_rev + 0.1, "pebble_gasp", 0.9, -0.2),
            (t_rev + 0.2, "ding", 0.8, 0.0), (t_rev + 0.25, "sparkle", 0.7, 0.0), (t_rev + 0.5, "pebble_yay", 0.9, -0.3),
            (t_rev + 1.0, "pebble_giggle", 0.8, 0.3)]
     for k in range(4):
@@ -641,10 +651,11 @@ def tower_round(rng, N):
     ev = [(0.3, "whoosh", 0.5, 0.0)]
     for k in range(N):
         ts = t0 + k * D
-        ev += [(ts, "whoosh", 0.3, 0.0), (ts + 0.45, "thump", 0.7, 0.0), (ts + 0.47, "cnt%d" % min(k, 11), 0.9, 0.0)]
+        ev += [(ts, "whoosh", 0.3, 0.0), (ts + 0.45, "thump", 0.7, 0.0), (ts + 0.47, "cnt%d" % min(k, 11), 0.9, 0.0), (ts + 0.6, "msto_bip" if k % 2 else "pebble_bip", 0.45, 0.4 if k % 2 else -0.4)]
     te = t0 + N * D
     ev += [(te + 0.1, "ding2", 0.9, 0.0), (te + 0.15, "sparkle2", 0.7, 0.0), (te + 0.3, "pebble_yay", 0.9, -0.3),
-           (te + 0.4, "pop_big", 0.7, 0.0), (te + 0.9, "pebble_giggle", 0.8, 0.3)]
+           (te + 0.4, "pop_big", 0.7, 0.0), (te + 0.9, "pebble_giggle", 0.8, 0.3), (te + 0.5, "msto_yay", 0.9, 0.4),
+           (te + 1.6, "msto_giggle", 0.8, 0.4)]
     for k in range(5):
         ev.append((te + 1.0 + 0.2 * k, "pop%d" % k, 0.4, 0.0))
 
@@ -758,6 +769,7 @@ def intro(cr, t, start, register):
         R.sfx(start + 0.6, "boing", 0.4, -0.3); R.sfx(start + 0.9, "pop3", 0.7, 0.0)
         R.sfx(start + 1.0, "pebble_logo", 1.0, -0.3); R.sfx(start + 1.15, "whoosh", 0.5, 0.4)
         R.sfx(start + 1.9, "pebble_giggle", 0.7, 0.3)
+        R.sfx(start + 1.4, "msto_logo", 1.0, 0.4); R.sfx(start + 2.5, "msto_giggle", 0.7, 0.4)
         R.sfx(start + INTRO_LEN - 0.5, "whoosh_out", 0.6, 0.0)
 
 
@@ -794,6 +806,7 @@ def title_scene(gi, g):
             R.sfx(start + 0.05, "whoosh", 0.6, 0.0); R.sfx(start + 0.2, "pop2", 0.7, -0.3)
             R.sfx(start + 0.45, "thump", 0.8, 0.0); R.sfx(start + 0.45, "pop_big", 0.6, 0.0)
             R.sfx(start + 0.7, "ding", 0.6, 0.0); R.sfx(start + 0.9, "pebble_giggle", 0.7, 0.3)
+            R.sfx(start + 0.5, "msto_yip", 0.8, 0.4); R.sfx(start + 1.3, "msto_yay", 0.7, 0.4)
             R.sfx(start + TITLE_LEN - 0.4, "whoosh_out", 0.5, 0.0)
     return ("title%d" % gi, TITLE_LEN, fn)
 
@@ -812,6 +825,7 @@ def outro(cr, t, start, register):
         R.sfx(start + 0.05, "pop_big", 0.7, 0.0)
         R.sfx(start + 0.8, "ding2", 0.9, 0.0); R.sfx(start + 0.85, "sparkle2", 0.7, 0.0)
         R.sfx(start + 0.9, "pebble_giggle", 0.9, -0.3); R.sfx(start + 1.6, "pebble_yay", 0.9, 0.3)
+        R.sfx(start + 1.2, "msto_yay", 0.9, 0.4); R.sfx(start + 2.8, "msto_giggle", 0.8, 0.4); R.sfx(start + 3.9, "msto_logo", 0.9, 0.4)
         R.sfx(start + 2.4, "pop3", 0.6, 0.0); R.sfx(start + 3.4, "pebble_logo", 0.9, 0.0)
 
 
