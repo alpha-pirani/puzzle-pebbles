@@ -1,0 +1,16 @@
+{
+  "channel": "Puzzle Pebbles",
+  "series": "odd-one-out",
+  "first_release": "2026-12-21",
+  "release_days": [
+    "Mon",
+    "Wed",
+    "Fri"
+  ],
+  "release_time": "15:00",
+  "release_timezone": "America/New_York",
+  "review_hours_before_release": 20,
+  "privacy": "public",
+  "youtube_category_id": 27,
+  "youtube_channel_id": "UCXz8SVTtE7r3RTsmi6ktwZQ"
+}

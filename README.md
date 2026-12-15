@@ -1,0 +1,33 @@
+# Puzzle Pebbles production kit
+
+Code that draws the Puzzle Pebbles motion Shorts and makes their sound effects (no music, no voice).
+
+- `pebble3.py`: Pebble, the mascot, in the soft 3D look: six expressions (idle, search, surprise, cheer, sad, think), arms, magnifying glass. `pebble2.py` is the older flat look.
+- `friends.py`: Dot the ladybug and Rolo the snail, Pebble's friends, same style. `cast.py` and `friends_sheet.py` draw their pictures.
+- `avatar.py` / `sheet.py`: channel profile picture and character sheet. `banner.py`: the 2560x1440 channel banner.
+- `render.py`: the scenes (intro, 3 levels, outro), the Pebble mascot, puzzle items, timer and confetti. 1080x1920, 30 fps.
+- `sfx.py`: sound effects synthesized from scratch (pop, tick, whoosh, ding, sparkle, boing, thump) and Pebble's own sounds: sonic-logo chirp, curious hmm, gasp, yay, giggle.
+- `build.py`: makes the sound mix, renders each scene, joins them and adds the sound -> `out/final.mp4`.
+- `fonts/`: Fredoka (SIL Open Font License). Install it so the system can find the family "Fredoka Light" in bold weight.
+
+Needs: Python 3, `pip install cairocffi numpy scipy`, and ffmpeg.
+Run: `python3 build.py` (edit the output folder at the top of build.py first).
+Stills for checking: `python3 render.py still stills 1.6 9.4 25.6`.
+
+## Daily Shorts (automatic)
+
+- `items.py`: 14 puzzle items drawn in code (balloon, fish, star, apple, car, ladybug, flower, cupcake, sun, mushroom,
+  ice cream, chick, umbrella, heart), each with odd versions sorted easy / medium / hard.
+- `episode.py`: picks the three levels of every episode (same number, same puzzle; no item repeats from the episode
+  before), writes the YouTube title, description and tags, and works out the release dates.
+- `make_short.py`: renders one episode: `python3 make_short.py --episode 7` or `--next`; `--stills` for check images.
+- `config.json`: release days, time and time zone. `published.json`: episodes already sent to YouTube.
+- `setup.sh`: one-time setup on a new machine. `AUTOMATION.md`: what the daily scheduled task does.
+
+## Current characters (lifelike look)
+
+- `pebble4.py` + `pebble_v4.py`: Pebble, the main character: a polished jade-stone creature with a seedling and a small pink flower. `pebble_v4.get().draw(...)` animates it (cached body sprite, live eyes, brows, mouth, arms, magnifier). Six expressions: idle, search, surprise, cheer, sad, think.
+- `fox.py`: Msto, the fox cub with a teal and yellow scarf, Pebble's friend in Pebble's Playtime. Expressions: smile, surprise, happy, think.
+- `realistic.py`: shared helpers for the lifelike look (fur strokes, noise texture, ambient occlusion, realistic eyes).
+- `sheet4.py`, `msto_sheet.py`, `duo.py`: draw the expression sheets and the Pebble & Msto picture. Needs opencv-python-headless too.
+- Older looks kept for reference: `pebble2.py` (flat), `pebble3.py` (soft 3D), `friends.py` (Dot and Rolo, to be restyled).
