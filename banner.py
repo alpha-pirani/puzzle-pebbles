@@ -25,7 +25,7 @@ spots = []
 def free(x, y, r):
     if 860 < x < 1800 and 560 < y < 900: return False      # title
     if 470 < x < 900 and 480 < y < 960: return False        # Pebble
-    if 1760 < x < 2170 and 480 < y < 960: return False      # Msto
+    if 1680 < x < 2120 and 480 < y < 960: return False      # Msto
     return all(math.hypot(x - a, y - b) > r + c + 30 for a, b, c in spots)
 tries = 0
 while len(spots) < 34 and tries < 5000:
@@ -40,8 +40,8 @@ for i, (x, y, r) in enumerate(spots):
     cr.restore()
 # Pebble (left) and Msto (right)
 P = get()
-P.draw(cr, 705, 755, 1.28, t=0.6, mood="cheer", arms="up")
-cr.save(); cr.translate(1960, 742); cr.scale(0.33, 0.33); cr.set_source_surface(F.fox("smile", (-0.45, 0.05)), -500, -600); cr.paint(); cr.restore()
+P.draw(cr, 690, 755, 1.28, t=0.6, mood="cheer", arms="up")
+cr.save(); cr.translate(1880, 742); cr.scale(0.30, 0.30); cr.set_source_surface(F.fox("smile", (-0.45, 0.05)), -500, -600); cr.paint(); cr.restore()
 def text(t, x, y, size, fill, outline=None, ow=0, rot=0.0):
     cr.save(); cr.select_font_face("Fredoka Light", 0, 1); cr.set_font_size(size)
     xb, yb, tw, th, _, _ = cr.text_extents(t)
@@ -53,7 +53,7 @@ def text(t, x, y, size, fill, outline=None, ow=0, rot=0.0):
 NAVY = hexc("#22303C")
 def width(t, size):
     cr.select_font_face("Fredoka Light", 0, 1); cr.set_font_size(size); return cr.text_extents(t)[2]
-TS, GAP, CX = 122, 34, 1330
+TS, GAP, CX = 122, 34, 1290
 w1, w2 = width("Puzzle", TS), width("Pebbles", TS)
 x0 = CX - (w1 + GAP + w2) / 2
 text("Puzzle", x0 + w1 / 2, 672, TS, hexc("#FF9A2E"), NAVY, 18, -0.03)
@@ -62,8 +62,8 @@ text("Pebbles", x0 + w1 + GAP + w2 / 2, 680, TS, hexc("#FF4D6D"), NAVY, 18, 0.03
 def rrect(x, y, w, h, r):
     cr.new_sub_path(); cr.arc(x + w - r, y + r, r, -math.pi / 2, 0); cr.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
     cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi); cr.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2); cr.close_path()
-cr.set_source_rgb(*NAVY); rrect(CX - 410, 782, 820, 90, 45); cr.fill()
-text("Picture puzzles for kids  •  Mon · Wed · Fri", CX, 827, 40, (1, 1, 1))
+cr.set_source_rgb(*NAVY); rrect(CX - 440, 782, 880, 90, 45); cr.fill()
+text("Daily puzzles  •  Wed Playtime  •  Sat Marathon", CX, 827, 39, (1, 1, 1))
 s.write_to_png("out/Puzzle Pebbles - channel banner.png")
 # previews: what desktop and phones show
 import cv2

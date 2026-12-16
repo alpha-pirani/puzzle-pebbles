@@ -31,7 +31,7 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 - Count It! (Short): Tuesday, Friday at 11:00 New York time.
 - What Comes Next? (Short): Wednesday, Saturday at 11:00 New York time.
   (No series is ever on two days in a row. The first week has a few one-off dates, see `extra` in config.json.)
-- Puzzle Marathon (about 7 minutes, 16:9): Sunday at 09:00 New York time.
+- Puzzle Marathon (about 7 minutes, 16:9): Saturday at 09:00 New York time.
 - Pebble and Msto Playtime (about 6.5 minutes, 16:9, six games): Wednesday at 09:00 New York time,
   two hours before that day's Short.
 - Videos go up a day or more early and stay private until release, so Khara can stop one in YouTube Studio.

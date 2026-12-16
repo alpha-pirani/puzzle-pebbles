@@ -204,7 +204,7 @@ def outro(cr, t, start, register):
     k = R.popk(t, 0.05, 0.4)
     R.text(cr, "YOU DID IT!", 960, 260, 160, R.hexc("#FF4D6D"), outline=R.WHITE, ow=24, scale=k, rot=-0.03)
     R.text(cr, "%d puzzles. Super eyes, super counting!" % len(LEVELS), 960, 410, 58, R.NAVY, scale=R.popk(t, 0.5))
-    R.text(cr, "New Puzzle Marathon every Sunday", 960, 520, 50, R.hexc("#5A6B7B"), scale=R.popk(t, 2.4))
+    R.text(cr, "New Puzzle Marathon every Saturday", 960, 520, 50, R.hexc("#5A6B7B"), scale=R.popk(t, 2.4))
     b = abs(math.sin(t * 4.0)) * 40 if t > 0.8 else 0
     R.pebble2(cr, 640, 900 - b, 1.3, start + t, "cheer" if t > 0.8 else "idle", (0.3, -0.4), "up" if t > 0.8 else "wave", wave=t * 9)
     msto(cr, 1290, 820, 0.36, "happy", start + t, abs(math.sin(t * 4.0 + 1.0)) * 30 if t > 0.8 else 0)
@@ -299,7 +299,7 @@ def metadata(n):
             "Find the odd one out and count the pictures, from easy to hard.", "",
             "No reading and no talking: just look, count and have fun. Made for kids ages 4 to 8.",
             "Pause any time if your child needs more time.", ""] + chapters + [
-            "", "New Puzzle Marathon every Sunday, and a new puzzle Short every day on Puzzle Pebbles.", "",
+            "", "New Puzzle Marathon every Saturday, and a new puzzle Short every day on Puzzle Pebbles.", "",
             "#puzzlesforkids #oddoneout #countingforkids #kidsgames #brainteasers"]
     tags = ["puzzles for kids", "kids puzzle marathon", "odd one out", "find the odd one out", "counting for kids",
             "how many", "brain games for kids", "visual puzzles", "preschool learning", "kindergarten games",
