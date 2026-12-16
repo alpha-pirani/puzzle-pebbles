@@ -4,7 +4,7 @@
   python3 thumbnail.py check 60                            test that 60 weeks in a row all look different
 
 Every week looks different. The marathon shows a real puzzle from that episode and rotates its background color,
-headline and expressions; the playtime rotates its six games, sky color and headline.
+headline and expressions; the playtime rotates its games, sky color and headline.
 """
 import math
 import os
@@ -103,10 +103,10 @@ def marathon(cr, n):
 
 # ---------------------------------------------------------------- Pebble and Msto Playtime
 SKIES = ["#2FA4F5", "#FF7EB0", "#8E6BF0", "#FF9A3D", "#14B8B0"]
-GAMES = ["hide", "ball", "balloon", "cups", "dance", "tower"]
+GAMES = ["hide", "ball", "balloon", "cups", "tower"]
 LINES = dict(hide=[("HIDE & SEEK!", 250), ("FIND MSTO!", 280)], ball=[("LET'S PLAY!", 270), ("CATCH!", 310)],
              balloon=[("POP! POP!", 280), ("BALLOONS!", 280)], cups=[("WHERE IS IT?", 250), ("WHICH CUP?", 260)],
-             dance=[("LET'S DANCE!", 250), ("COPY ME!", 300)], tower=[("BUILD IT!", 290), ("SO TALL!", 300)])
+             tower=[("BUILD IT!", 290), ("SO TALL!", 300)])
 
 
 def pebble(cr, x, gy, s, mood, arms, look, lens=0.0, jump=0.0):
@@ -122,7 +122,7 @@ def playtime(cr, n):
     import playtime as P
     rng = random.Random(7919 * n)
     game, alt = GAMES[(n - 1) % len(GAMES)], (n - 1) // len(GAMES) % 2
-    sky = hexc(SKIES[(n - 1) % len(SKIES)])
+    sky = hexc(SKIES[(n - 1 + (n - 1) // len(GAMES)) % len(SKIES)])
     gy = 1000
     cr.set_source_rgb(*hexc("#9ED8FF")); cr.paint()
     cr.save(); cr.translate(0, 90); P.background(cr, 0.0); cr.restore()
@@ -163,11 +163,6 @@ def playtime(cr, n):
             P.cup(cr, x, gy - up, cols[i], 225, 290)
         pebble(cr, 360, gy, 1.75, ("think", "surprise")[alt], ("side", "up")[alt], (0.7, -0.2))
         P.msto(cr, 1580, gy, 0.56, 0.6, ("think", "happy")[alt])
-    elif game == "dance":
-        for x, y, k, a in ((820, 470, 190, -0.2), (1100, 520, 150, 0.25), (960, 740, 120, 0.0)):
-            cr.save(); cr.translate(x, y); cr.rotate(a); items.draw("star", cr, k); cr.restore()
-        pebble(cr, 480, gy, 1.9, "cheer", ("up", "wave")[alt], (0.5, -0.3), jump=90)
-        P.msto(cr, 1440, gy, 0.58, 0.6, "happy", jump=70, rot=0.12)
     else:
         for i in range(5 + alt):
             P.block(cr, 960 + (14 if i % 2 else -14), gy - 55 - i * 104, 300, 100, cols[i % len(cols)])

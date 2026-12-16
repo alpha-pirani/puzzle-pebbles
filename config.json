@@ -58,6 +58,7 @@
     "playtime": {
       "title": "Pebble and Msto Playtime",
       "format": "long",
+      "rev": 2,
       "days": [
         "Wed"
       ],

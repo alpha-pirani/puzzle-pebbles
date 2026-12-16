@@ -4,6 +4,7 @@
 
 Episodes released from `keep-days` ago up to `days-ahead` from now are kept in the output folder.
 A video already in the previous output (`--prev`) is reused, so each episode is rendered once.
+To make a series again after its scenes change, raise its `rev` in config.json.
 """
 import argparse
 import datetime as dt
@@ -32,8 +33,13 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     workers = max(2, os.cpu_count() or 2)
     index = []
+    try:
+        with open(os.path.join(a.prev, "index.json")) as f:
+            made = {e["video"]: e.get("rev", 1) for e in json.load(f)["episodes"]}
+    except (OSError, ValueError, KeyError):
+        made = {}
     for sid in cfg["series"]:
-        n = 1
+        n, rev = 1, cfg["series"][sid].get("rev", 1)
         while True:
             when = episode.release_date(n, cfg, sid)
             if when > now + dt.timedelta(days=a.days_ahead):
@@ -41,7 +47,7 @@ def main():
             if when >= now - dt.timedelta(days=a.keep_days):
                 name = series.stem(sid, n) + ".mp4"
                 old = os.path.join(a.prev, name)
-                if os.path.exists(old):
+                if os.path.exists(old) and made.get(name, 1) == rev:
                     shutil.copy(old, os.path.join(a.out, name))
                     print("reused", name, flush=True)
                 else:
@@ -49,7 +55,7 @@ def main():
                     print("rendered", name, flush=True)
                 meta = series.metadata(sid, n)
                 meta.update(video=name, publish_at_utc=when.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                            format=cfg["series"][sid]["format"], bytes=os.path.getsize(os.path.join(a.out, name)))
+                            rev=rev, format=cfg["series"][sid]["format"], bytes=os.path.getsize(os.path.join(a.out, name)))
                 if sid in thumbnail.SERIES:   # long videos get their own thumbnail
                     jpg = series.stem(sid, n) + ".jpg"
                     try:

@@ -1,5 +1,5 @@
-"""Pebble and Msto Playtime: the Wednesday long video, 1920x1080. Six little games the two friends play
-(hide and seek, pass the ball, copy the dance, balloon pop, where is the ball, build a tower).
+"""Pebble and Msto Playtime: the Wednesday long video, 1920x1080. Little learning games the two friends play
+(hide and seek, pass the ball, balloon pop, where is the ball, build a tower). No dancing, ever.
 Every episode shuffles the games and changes what happens in them. Sound effects only: no voice, no music."""
 import math
 import random
@@ -31,6 +31,12 @@ def arc(u):
 
 def clamp(x, a=0.0, b=1.0):
     return max(a, min(b, x))
+
+
+def hops(t, t0, h):
+    """Two happy hops, then stand still (no bouncing on and on: the friends never dance)."""
+    u = (t - t0) / 0.6
+    return h * abs(math.sin(math.pi * u)) if 0 < u < 2 else 0.0
 
 
 # ---------------------------------------------------------------- scenery
@@ -390,114 +396,6 @@ def ball_round(rng, N):
     return Round("ball", dur, draw, ev)
 
 
-MOVES = ["jump", "spin", "wiggle", "squish", "step"]
-MOVE_SND = dict(jump="boing", spin="whoosh", wiggle="pop3", squish="thump", step="tick_hi")
-MOVE_COL = dict(jump="#22C55E", spin="#3D9BFF", wiggle="#B36BFF", squish="#FF9F1C", step="#FF4D6D")
-
-
-def move(kind, u):
-    """The pose a character takes in a dance move at progress u (0..1): dx, jump, rot, squash."""
-    if kind == "jump":
-        sq = 0.5 * (max(0, 0.2 - u) / 0.2 + max(0, u - 0.8) / 0.2)
-        return 0, 190 * arc(u), 0, sq
-    if kind == "spin":
-        return 0, 70 * math.sin(math.pi * u), 2 * math.pi * ease(u), 0
-    if kind == "wiggle":
-        return 0, 0, 0.3 * math.sin(4 * math.pi * u) * math.sin(math.pi * u), 0
-    if kind == "squish":
-        return 0, 0, 0, abs(math.sin(2 * math.pi * u)) * 1.3
-    return 100 * math.sin(2 * math.pi * u), 18 * abs(math.sin(4 * math.pi * u)), 0, 0
-
-
-def move_icon(cr, kind, x, y, k):
-    if k <= 0:
-        return
-    col = hexc(MOVE_COL[kind])
-    cr.save(); cr.translate(x, y); cr.scale(k, k)
-    cr.set_source_rgb(1, 1, 1); cr.arc(0, 0, 70, 0, 2 * math.pi); cr.fill()
-    cr.set_source_rgb(*col); cr.set_line_width(12); cr.set_line_cap(1); cr.set_line_join(1)
-    if kind == "jump":
-        cr.move_to(0, 34); cr.line_to(0, -34); cr.move_to(-24, -10); cr.line_to(0, -36); cr.line_to(24, -10); cr.stroke()
-    elif kind == "squish":
-        cr.move_to(0, -34); cr.line_to(0, 34); cr.move_to(-24, 10); cr.line_to(0, 36); cr.line_to(24, 10); cr.stroke()
-    elif kind == "spin":
-        cr.arc(0, 0, 34, 0.4, 2 * math.pi - 0.9); cr.stroke()
-        cr.move_to(20, -42); cr.line_to(38, -24); cr.line_to(12, -18); cr.close_path(); cr.fill()
-    elif kind == "wiggle":
-        cr.move_to(-40, 0)
-        cr.curve_to(-26, -34, -14, -34, 0, 0); cr.curve_to(14, 34, 26, 34, 40, 0); cr.stroke()
-    else:
-        cr.move_to(-38, 0); cr.line_to(38, 0); cr.move_to(-16, -20); cr.line_to(-38, 0); cr.line_to(-16, 20)
-        cr.move_to(16, -20); cr.line_to(38, 0); cr.line_to(16, 20); cr.stroke()
-    cr.restore()
-
-
-def dance_round(rng, L):
-    seq = [rng.choice(MOVES)]
-    while len(seq) < L:
-        seq.append(rng.choice([m for m in MOVES if m != seq[-1]]))
-    D = 1.5
-    t_m0 = 1.6
-    t_p0 = t_m0 + L * D + 1.4
-    t_f0 = t_p0 + L * D + 0.6
-    dur = t_f0 + 3.0
-    ev = [(0.3, "whoosh", 0.5, 0.0), (0.9, "pebble_bip", 0.8, -0.3)]
-    for base, pan in ((t_m0, 0.5), (t_p0, -0.5)):
-        for i, m in enumerate(seq):
-            ts = base + i * D
-            ev += [(ts, "pop", 0.6, pan), (ts + 0.15, MOVE_SND[m], 0.8, pan), (ts + D - 0.3, "pop2", 0.4, pan),
-                   (ts + 0.05, "msto_bip" if base == t_m0 else "pebble_bip", 0.6, pan),
-                   (ts + 0.75, "msto_yip" if base == t_p0 else "pebble_bip", 0.45, 0.5 if base == t_p0 else -0.4)]
-            if m == "wiggle":
-                ev += [(ts + 0.3 + 0.22 * j, "pop%d" % (j % 4), 0.5, pan) for j in range(4)]
-    ev += [(t_p0 - 0.9, "pebble_hmm", 0.7, -0.3), (t_p0 - 0.6, "msto_bip", 0.6, 0.5), (t_f0 + 0.4, "msto_yay", 0.9, 0.4), (t_f0 + 1.5, "msto_giggle", 0.8, 0.4), (t_f0, "ding2", 0.9, 0.0), (t_f0 + 0.05, "sparkle2", 0.7, 0.0),
-           (t_f0 + 0.2, "boing", 0.7, 0.0), (t_f0 + 0.2 + 0.6, "boing", 0.7, 0.0), (t_f0 + 0.3, "pebble_yay", 0.9, -0.3),
-           (t_f0 + 0.9, "pebble_giggle", 0.8, 0.3)]
-    px, mx = 600, 1380
-
-    def draw(cr, t, start):
-        T = start + t
-        background(cr, T)
-        # progress dots
-        for i in range(L):
-            cr.set_source_rgb(1, 1, 1); cr.arc(960 + (i - (L - 1) / 2) * 70, 250, 24, 0, 2 * math.pi); cr.fill()
-            filled = t >= t_m0 + (i + 1) * D * 0.6 and t < t_p0
-            filled = filled or (t >= t_p0 + i * D + 0.5)
-            if filled:
-                cr.set_source_rgb(*hexc(MOVE_COL[seq[i]])); cr.arc(960 + (i - (L - 1) / 2) * 70, 250, 17, 0, 2 * math.pi); cr.fill()
-        if t < t_m0 + L * D:
-            chip(cr, "Watch Msto!", 960, 140, 100, NAVY, R.popk(t, 0.2))
-        elif t < t_f0:
-            chip(cr, "Now you!", 960, 140, 110, hexc("#FF4D6D"), R.popk(t, t_p0 - 1.0))
-        else:
-            chip(cr, "GREAT DANCING!", 960, 140, 104, GREEN, R.popk(t, t_f0 + 0.2), outline=WHITE)
-        # poses
-        pose = {"p": (0, 0, 0, 0), "m": (0, 0, 0, 0)}
-        icon = None
-        for who, base in (("m", t_m0), ("p", t_p0)):
-            for i, m in enumerate(seq):
-                ts = base + i * D
-                if ts <= t < ts + D:
-                    pose[who] = move(m, (t - ts) / D)
-                    icon = (who, m, R.popk(t, ts, 0.25))
-        if t >= t_f0:
-            u = (t - t_f0) / 0.6 % 1.0
-            pose["p"] = pose["m"] = (0, 150 * arc(u), 0, 0)
-            if t > t_f0 + 2.4:
-                pose["p"] = pose["m"] = (0, 0, 0, 0)
-        dx, jp, rt, sq = pose["p"]
-        pm = "cheer" if (t >= t_f0 or (t_p0 <= t and icon and icon[0] == "p")) else ("think" if t_m0 <= t < t_p0 else "idle")
-        peb(cr, px + dx, GY, 1.3, T, pm, "up" if t >= t_f0 else "side", jump=jp, rot=rt, sq=sq)
-        dx, jp, rt, sq = pose["m"]
-        msto(cr, mx + dx, GY + 10, 0.44, T, "happy" if (t >= t_f0 or (icon and icon[0] == "m")) else "smile", jp, rot=rt, sq=sq)
-        if icon:
-            who, m, k = icon
-            move_icon(cr, m, (px if who == "p" else mx), GY - 520, k)
-        if t >= t_f0:
-            R.confetti(cr, t, t_f0 + 0.1, 960, 300, n=80, seed=L, spread=1100)
-    return Round("dance", dur, draw, ev)
-
-
 def balloon_round(rng, N):
     xs = sorted(rng.sample(range(420, 1500, 120), N))
     ys = [rng.randrange(400, 560) for _ in range(N)]
@@ -709,7 +607,6 @@ def tower_round(rng, N):
 GAMES = [
     dict(id="hide", title=("HIDE AND", "SEEK!"), emblem="bush", chapter="Hide and Seek"),
     dict(id="ball", title=("PASS THE", "BALL!"), emblem="ball", chapter="Pass the Ball"),
-    dict(id="dance", title=("COPY THE", "DANCE!"), emblem="star", chapter="Copy the Dance"),
     dict(id="balloon", title=("POP THE", "BALLOONS!"), emblem="balloon", chapter="Pop the Balloons"),
     dict(id="cups", title=("WHERE'S", "THE BALL?"), emblem="cup", chapter="Where's the Ball?"),
     dict(id="tower", title=("BUILD A", "TOWER!"), emblem="block", chapter="Build a Tower"),
@@ -722,8 +619,6 @@ def make_rounds(gid, rng):
         return [hide_round(rng) for _ in range(5)]
     if gid == "ball":
         return [ball_round(rng, N) for N in counts()]
-    if gid == "dance":
-        return [dance_round(rng, L) for L in (3, 4, 5, 6)]
     if gid == "balloon":
         return [balloon_round(rng, N) for N in counts()]
     if gid == "cups":
@@ -734,7 +629,7 @@ def make_rounds(gid, rng):
 def setup(n):
     EP["n"] = n
     rng = random.Random(1299709 * n + 23)
-    order = list(range(6)); rng.shuffle(order)
+    order = list(range(len(GAMES))); rng.shuffle(order)
     ROUNDS[:] = []
     for gi in order:
         g = GAMES[gi]
@@ -758,12 +653,12 @@ def intro(cr, t, start, register):
     if t > 0.6:
         pt = t - 0.6
         yy = 850 - 450 * (1 - R.out_cubic(pt / 0.35)) if pt < 0.35 else 850
-        hop = abs(math.sin(t * 5)) * 30 if t > 1.5 else 0
+        hop = hops(t, 1.5, 30)
         peb(cr, 660, yy + out * 600, 1.5, start + t, "cheer" if 1.0 < t < 2.4 else "idle", "wave", jump=hop, wave=t * 9)
     if t > 1.1:
         pt = t - 1.1
         dx = 600 * (1 - R.out_cubic(pt / 0.5)) if pt < 0.5 else 0
-        msto(cr, 1300 + dx, 860 + out * 600, 0.46, start + t, "happy" if t > 1.8 else "smile", abs(math.sin(t * 5.5)) * 26 if t > 1.9 else 0)
+        msto(cr, 1300 + dx, 860 + out * 600, 0.46, start + t, "happy" if t > 1.8 else "smile", hops(t, 1.9, 26))
     if register:
         R.sfx(start + 0.1, "pop_big", 0.7, 0.0); R.sfx(start + 0.1, "thump", 0.8, 0.0)
         R.sfx(start + 0.6, "boing", 0.4, -0.3); R.sfx(start + 0.9, "pop3", 0.7, 0.0)
@@ -800,8 +695,8 @@ def title_scene(gi, g):
             else:
                 block(cr, 0, 30, 200, 78, "#FFC233"); block(cr, 8, -48, 200, 78, "#FF4D5E")
             cr.restore()
-        peb(cr, 330, GY + 20, 1.2, start + t, "cheer", "up", jump=abs(math.sin(t * 5)) * 40)
-        msto(cr, 1600, GY + 30, 0.4, start + t, "happy", abs(math.sin(t * 5 + 1)) * 36)
+        peb(cr, 330, GY + 20, 1.2, start + t, "cheer", "up", jump=hops(t, 0.3, 40))
+        msto(cr, 1600, GY + 30, 0.4, start + t, "happy", hops(t, 0.6, 36))
         if register:
             R.sfx(start + 0.05, "whoosh", 0.6, 0.0); R.sfx(start + 0.2, "pop2", 0.7, -0.3)
             R.sfx(start + 0.45, "thump", 0.8, 0.0); R.sfx(start + 0.45, "pop_big", 0.6, 0.0)
@@ -817,9 +712,9 @@ def outro(cr, t, start, register):
     R.text(cr, "GREAT PLAYING!", 960, 250, 160, hexc("#FF4D6D"), outline=WHITE, ow=24, scale=k, rot=-0.03)
     R.text(cr, "See you next Wednesday!", 960, 420, 80, NAVY, scale=R.popk(t, 0.6))
     R.text(cr, "A new Puzzle Short every day", 960, 530, 52, hexc("#5A6B7B"), scale=R.popk(t, 2.4))
-    b = abs(math.sin(t * 4.0)) * 40 if t > 0.8 else 0
+    b = hops(t, 0.8, 40)
     peb(cr, 640, GY, 1.4, start + t, "cheer" if t > 0.8 else "idle", "up" if t > 0.8 else "wave", jump=b, wave=t * 9)
-    msto(cr, 1300, GY + 10, 0.46, start + t, "happy", abs(math.sin(t * 4.0 + 1.0)) * 36 if t > 0.8 else 0)
+    msto(cr, 1300, GY + 10, 0.46, start + t, "happy", hops(t, 1.1, 36))
     R.confetti(cr, t, 0.8, 960, 260, n=90, seed=7, spread=1200)
     if register:
         R.sfx(start + 0.05, "pop_big", 0.7, 0.0)
@@ -865,10 +760,10 @@ def still(time_abs, path):
 
 # ---------------------------------------------------------------- YouTube text
 TITLES = [
-    "Pebble and Msto Play Together! 🎈 Hide and Seek, Dance & Games for Kids #{n} | Puzzle Pebbles",
+    "Pebble and Msto Play Together! 🎈 Hide and Seek, Counting & Games for Kids #{n} | Puzzle Pebbles",
     "Playtime with Pebble and Msto 🦊 Fun Games for Kids, No Talking #{n} | Puzzle Pebbles",
     "Let's Play! 🎈 Pebble and Msto Games: Hide and Seek, Balloons & More #{n} | Puzzle Pebbles",
-    "Pebble and Msto Playtime 🧸 Count, Dance and Find the Ball #{n} | Puzzle Pebbles",
+    "Pebble and Msto Playtime 🧸 Count, Build and Find the Ball #{n} | Puzzle Pebbles",
 ]
 
 
@@ -889,13 +784,13 @@ def metadata(n):
         chapters.append("%s %s" % (_fmt(starts["title%d" % gi]), g["chapter"]))
     chapters.append("%s Great playing!" % _fmt(starts["outro"]))
     title = TITLES[(n - 1) % len(TITLES)].format(n=n)
-    desc = [f"Playtime #{n}: Pebble and Msto the fox play six games together: " + ", ".join(g["chapter"].lower() for g, _ in ROUNDS) + ".", "",
-            "Count along, copy the dance moves and guess where the ball is. No talking and no music, just playful sounds. Made for kids ages 3 to 8.",
+    desc = [f"Playtime #{n}: Pebble and Msto the fox play {len(ROUNDS)} learning games together: " + ", ".join(g["chapter"].lower() for g, _ in ROUNDS) + ".", "",
+            "Count along, watch closely and remember where the ball is. No talking and no music, just playful sounds. Made for kids ages 3 to 8.",
             "Pause any time to play along.", ""] + chapters + [
             "", "New Playtime every Wednesday, a Puzzle Marathon every Saturday and a new puzzle Short every day on Puzzle Pebbles.", "",
             "#kidsgames #hideandseek #playtime #counting #cartoonsforkids"]
     tags = ["kids games", "hide and seek for kids", "games for kids", "pebble and msto", "playtime for kids", "counting for kids",
-            "copy the dance", "cups game for kids", "balloon pop for kids", "no talking videos for kids", "calm videos for toddlers",
+            "memory game for kids", "cups game for kids", "balloon pop for kids", "no talking videos for kids", "calm videos for toddlers",
             "preschool learning", "kindergarten games", "puzzle pebbles", "pebble"]
     return dict(series="playtime", episode=n, title=title[:100], description="\n".join(desc), tags=tags,
                 seconds=round(total, 1), levels=sum(len(r) for _, r in ROUNDS))

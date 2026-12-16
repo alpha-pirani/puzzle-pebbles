@@ -35,7 +35,7 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 - What Comes Next? (Short): Wednesday, Saturday at 11:00 New York time.
   (No series is ever on two days in a row. The first week has a few one-off dates, see `extra` in config.json.)
 - Puzzle Marathon (about 7 minutes, 16:9): Saturday at 09:00 New York time.
-- Pebble and Msto Playtime (about 6.5 minutes, 16:9, six games): Wednesday at 09:00 New York time,
+- Pebble and Msto Playtime (about 5.5 minutes, 16:9, learning games): Wednesday at 09:00 New York time,
   two hours before that day's Short.
 - Videos go up a day or more early and stay private until release, so Khara can stop one in YouTube Studio.
 - Each series counts its own episodes from its first release (`from`/`extra` in config.json).
@@ -43,5 +43,6 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 ## Rules that never change
 
 - Sound effects only: no music, no voice.
+- The videos teach and entertain: no dancing or anything like it.
 - The channel is set to "Made for kids"; never change it.
 - Never upload the same episode twice. If YouTube's daily upload limit is reached, try again the next day.
