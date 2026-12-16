@@ -248,6 +248,7 @@ def render_scene(name, dur, fn, start, outdir):
     for f in range(nframes):
         cr = cairo.Context(surf)
         fn(cr, f / FPS, start, False)
+        R.watermark(cr, W, H)
         surf.flush()
         p.stdin.write(bytes(surf.get_data()))
     p.stdin.close()
@@ -262,7 +263,7 @@ def still(time_abs, path):
     for name, dur, fn in scenes:
         if time_abs < start + dur:
             surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-            fn(cairo.Context(surf), time_abs - start, start, False)
+            cr = cairo.Context(surf); fn(cr, time_abs - start, start, False); R.watermark(cr, W, H)
             surf.write_to_png(path); return
         start += dur
 

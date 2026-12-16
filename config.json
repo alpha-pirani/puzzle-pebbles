@@ -9,6 +9,7 @@
     "odd-one-out": {
       "title": "Find the Odd One Out",
       "format": "short",
+      "rev": 2,
       "days": [
         "Mon",
         "Thu"
@@ -23,6 +24,7 @@
     "count-it": {
       "title": "Count It!",
       "format": "short",
+      "rev": 2,
       "days": [
         "Tue",
         "Fri"
@@ -36,6 +38,7 @@
     "what-comes-next": {
       "title": "What Comes Next?",
       "format": "short",
+      "rev": 2,
       "days": [
         "Wed",
         "Sat"
@@ -49,6 +52,7 @@
     "marathon": {
       "title": "Puzzle Marathon",
       "format": "long",
+      "rev": 2,
       "days": [
         "Sat"
       ],
@@ -58,7 +62,7 @@
     "playtime": {
       "title": "Pebble and Msto Playtime",
       "format": "long",
-      "rev": 2,
+      "rev": 3,
       "days": [
         "Wed"
       ],

@@ -713,8 +713,8 @@ def outro(cr, t, start, register):
     R.text(cr, "See you next Wednesday!", 960, 420, 80, NAVY, scale=R.popk(t, 0.6))
     R.text(cr, "A new Puzzle Short every day", 960, 530, 52, hexc("#5A6B7B"), scale=R.popk(t, 2.4))
     b = hops(t, 0.8, 40)
-    peb(cr, 640, GY, 1.4, start + t, "cheer" if t > 0.8 else "idle", "up" if t > 0.8 else "wave", jump=b, wave=t * 9)
-    msto(cr, 1300, GY + 10, 0.46, start + t, "happy", hops(t, 1.1, 36))
+    peb(cr, 430, GY, 1.4, start + t, "cheer" if t > 0.8 else "idle", "up" if t > 0.8 else "wave", jump=b, wave=t * 9)
+    msto(cr, 1500, GY + 10, 0.46, start + t, "happy", hops(t, 1.1, 36))
     R.confetti(cr, t, 0.8, 960, 260, n=90, seed=7, spread=1200)
     if register:
         R.sfx(start + 0.05, "pop_big", 0.7, 0.0)
@@ -753,7 +753,7 @@ def still(time_abs, path):
     for name, dur, fn in scenes:
         if time_abs < start + dur:
             surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-            fn(cairo.Context(surf), time_abs - start, start, False)
+            cr = cairo.Context(surf); fn(cr, time_abs - start, start, False); R.watermark(cr, W, H)
             surf.write_to_png(path); return name
         start += dur
 

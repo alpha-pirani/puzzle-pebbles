@@ -502,6 +502,19 @@ def register_all(scenes):
             seen.add(key); out.append(e)
     return out, start
 
+_mark = []
+def watermark(cr, w, h):
+    """The small round Pebble and Msto badge on every frame (YouTube turns its own watermark off on videos for kids).
+    Shorts: top left, where YouTube's buttons and title do not cover it. Long videos: bottom right."""
+    if not _mark:
+        _mark.append(cairo.ImageSurface.create_from_png(os.path.join(os.path.dirname(os.path.abspath(__file__)), "watermark.png")))
+    size, x, y = (124, 34, 134) if h > w else (150, w - 190, h - 182)
+    k = size / _mark[0].get_width()
+    cr.save(); cr.identity_matrix(); cr.reset_clip(); cr.translate(x, y); cr.scale(k, k)
+    cr.set_source_surface(_mark[0]); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(0.82)
+    cr.restore()
+
+
 def render_scene(name, dur, fn, start, outdir):
     nframes = int(round(dur * FPS))
     tmp = os.path.join(outdir, name + ".part.mp4"); final = os.path.join(outdir, name + ".mp4")
@@ -512,6 +525,7 @@ def render_scene(name, dur, fn, start, outdir):
     for f in range(nframes):
         cr = cairo.Context(surf)
         fn(cr, f / FPS, start, False)
+        watermark(cr, W, H)
         surf.flush()
         p.stdin.write(bytes(surf.get_data()))
     p.stdin.close()
@@ -525,7 +539,7 @@ def still(time_abs, path):
     for name, dur, fn in scenes:
         if time_abs < start + dur:
             surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-            fn(cairo.Context(surf), time_abs - start, start, False)
+            cr = cairo.Context(surf); fn(cr, time_abs - start, start, False); watermark(cr, W, H)
             surf.write_to_png(path); return
         start += dur
 
