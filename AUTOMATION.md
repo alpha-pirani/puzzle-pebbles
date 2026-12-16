@@ -10,6 +10,8 @@ description, tags, release time for each episode). Public links:
 
 - `https://raw.githubusercontent.com/alpha-pirani/puzzle-pebbles/videos/index.json`
 - `https://raw.githubusercontent.com/alpha-pirani/puzzle-pebbles/videos/<series>-NNN.mp4`
+- `https://raw.githubusercontent.com/alpha-pirani/puzzle-pebbles/videos/<series>-NNN.jpg` (thumbnail, long videos only;
+  its name is in the `thumbnail` field of the episode)
 
 It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 
@@ -22,7 +24,8 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
    download it and look at a few frames; stop and report if anything looks wrong;
    `vidiq_video_upload` with the episode's MP4 link; `vidiq_social_post_draft_create` for channel
    UCXz8SVTtE7r3RTsmi6ktwZQ with title, text (description), tags, categoryId 27, privacyStatus "public",
-   publishAt; then `vidiq_social_post_publish`.
+   publishAt, and for long videos `thumbnailImageId` (the thumbnail added with `vidiq_upload_image`);
+   then `vidiq_social_post_publish`.
 4. Tell Khara in Sorani Kurdish what was scheduled (title, release time in Baghdad time).
 
 ## Schedule (config.json)

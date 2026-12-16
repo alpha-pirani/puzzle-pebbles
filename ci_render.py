@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 import episode  # noqa: E402
 import make_short  # noqa: E402
 import series  # noqa: E402
+import thumbnail  # noqa: E402
 
 
 def main():
@@ -49,6 +50,13 @@ def main():
                 meta = series.metadata(sid, n)
                 meta.update(video=name, publish_at_utc=when.strftime("%Y-%m-%dT%H:%M:%SZ"),
                             format=cfg["series"][sid]["format"], bytes=os.path.getsize(os.path.join(a.out, name)))
+                if sid in thumbnail.SERIES:   # long videos get their own thumbnail
+                    jpg = series.stem(sid, n) + ".jpg"
+                    try:
+                        thumbnail.build(sid, n, os.path.join(a.out, jpg))
+                        meta["thumbnail"] = jpg
+                    except Exception as err:   # a thumbnail problem must never stop the videos
+                        print("no thumbnail for", name, repr(err), flush=True)
                 index.append(meta)
             n += 1
     index.sort(key=lambda m: m["publish_at_utc"])

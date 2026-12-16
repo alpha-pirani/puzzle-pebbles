@@ -22,6 +22,8 @@ Stills for checking: `python3 render.py still stills 1.6 9.4 25.6`.
   before), writes the YouTube title, description and tags, and works out the release dates.
 - `patterns.py`: the What Comes Next? Shorts. `playtime.py`: the Wednesday Pebble and Msto Playtime (1920x1080, six games).
 - `count.py`: the Count It! Shorts. `marathon.py`: the weekly Puzzle Marathon (1920x1080, about 7 minutes).
+- `thumbnail.py`: the custom thumbnails of the two long series, a different one every week
+  (`python3 thumbnail.py marathon 1 out.jpg`; `python3 thumbnail.py check 60` compares 60 weeks).
 - `series.py`: one entry point for all series. `make_short.py`: renders one episode:
   `python3 make_short.py --series count-it --episode 7` (or `--next`; `--stills` for check images).
 - `config.json`: release days, time and time zone. `published.json`: episodes already sent to YouTube.
