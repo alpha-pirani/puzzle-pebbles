@@ -171,103 +171,100 @@ def pebble_giggle():
     return _place(parts, 0.5) * 0.55
 
 
-# ---------- Msto the fox: a warm, low, furry bark (no words) ----------
-# Pebble is a small, high, glassy chirp. Msto is the opposite: a real throat (a buzzing tone shaped by a mouth that
-# opens and closes), about two octaves lower, with breath and a bit of growl, so the two are never mixed up.
-MOUTH = {"u": (330, 820, 2300), "o": (480, 900, 2500), "a": (780, 1300, 2700), "e": (520, 1800, 2600), "m": (260, 1000, 2100)}
+# ---------- Msto the fox: a soft, round puppy voice (no words) ----------
+# Pebble is a tiny, high, glassy chirp. Msto is a fox cub: a warm little "voice" with a mouth that opens and closes
+# (wa, oo, ee), two to three times lower than Pebble, with gentle starts and no harsh bark or growl.
+CUB = 1.28        # a small head: every mouth resonance sits higher than in a grown-up animal
+MOUTH = {v: tuple(CUB * x for x in f) for v, f in
+         {"u": (340, 780, 2300), "o": (470, 880, 2450), "a": (760, 1250, 2650), "e": (430, 1950, 2700), "m": (270, 900, 2100)}.items()}
 
 
-def _throat(f0, mouth, dur, env, breath=0.12, growl=0.0, growl_hz=27.0, seed=5):
-    """f0: pitch over time. mouth: [(moment 0..1, vowel)] the mouth moves through. env: loudness over time."""
+def _cub(f0, mouth, dur, env, breath=0.05, purr=0.0, soft=0.9, seed=5):
+    """f0: pitch over time. mouth: [(moment 0..1, vowel)] the mouth moves through. env: loudness over time.
+    soft: how quickly the overtones fade (higher = rounder and softer)."""
     t = _t(dur)
     f0 = np.broadcast_to(f0, t.shape)
     ph = _phase(f0)
     at = [m for m, _ in mouth]
     forms = [np.interp(t / dur, at, [MOUTH[v][i] for _, v in mouth]) for i in range(3)]
     s = np.zeros(len(t))
-    for k in range(1, 26):
+    for k in range(1, 13):
         fk = k * f0
-        shape = sum(g / (1 + ((fk - F) / bw) ** 2) for F, bw, g in zip(forms, (110, 150, 260), (1.0, 0.75, 0.28)))
-        s += np.where(fk < 6500, (shape + 0.05) / k ** 0.55, 0) * np.sin(k * ph + 0.7 * k)
+        shape = sum(g / (1 + ((fk - F) / bw) ** 2) for F, bw, g in zip(forms, (190, 240, 380), (1.0, 0.8, 0.42)))
+        s += np.where(fk < 5200, (shape + 0.12) / k ** soft, 0) * np.sin(k * ph)
     s /= np.abs(s).max() + 1e-9
-    if growl:
-        s *= 1 - growl * (0.5 + 0.5 * np.sin(2 * np.pi * growl_hz * t + 1.5 * np.sin(2 * np.pi * 5 * t)))
+    if purr:
+        s *= 1 - purr * (0.5 + 0.5 * np.sin(2 * np.pi * 22 * t))
     if breath:
         n = np.random.default_rng(seed).normal(0, 1, len(t) + 24)
-        n = np.convolve(n, np.ones(12) / 12, mode="same")[: len(t)] - 0.6 * np.convolve(n, np.ones(24) / 24, mode="same")[: len(t)]
+        n = np.convolve(n, np.ones(16) / 16, mode="same")[: len(t)]
         s = s + breath * n / (np.abs(n).max() + 1e-9)
-    s = s * env * np.clip((dur - t) / 0.025, 0, 1)
+    edge = np.clip(t / 0.018, 0, 1) * np.clip((dur - t) / 0.05, 0, 1)
+    s = s * env * np.sin(0.5 * np.pi * edge)            # soft start and soft end, never a click
     return s / (np.abs(s).max() + 1e-9)
 
 
-def _bark(top=430, dur=0.15, mouth=((0, "u"), (0.25, "a"), (1, "o")), seed=5):
-    """One 'arf': the pitch jumps up and falls, the mouth snaps open, with a puff of air at the start."""
-    t = _t(dur)
-    p = t / dur
-    f = top * (0.62 + 0.38 * np.sin(np.pi * np.clip(p * 1.25, 0, 1)) ** 0.8) * (1 - 0.18 * p)
-    env = (1 - np.exp(-t * 260)) * np.exp(-p * 2.6)
-    s = _throat(f, mouth, dur, env, breath=0.22, growl=0.25, growl_hz=34, seed=seed)
-    puff = np.random.default_rng(seed + 1).normal(0, 1, len(t)) * np.exp(-t * 130) * 0.16
-    return s + puff
+def _wa(top=560, dur=0.17, mouth=((0, "u"), (0.45, "a"), (1, "o")), seed=5):
+    """One little 'wa!': the pitch hops up and settles, the mouth opens gently."""
+    p = _t(dur) / dur
+    f = top * (0.74 + 0.26 * np.sin(np.pi * np.clip(0.15 + p * 0.85, 0, 1)))
+    return _cub(f, mouth, dur, np.exp(-p * 1.5), seed=seed)
 
 
 def msto_yip():
-    """A short cheerful 'arf!'"""
-    return _bark(440, 0.16) * 0.9
+    """A short cheerful 'wa!'"""
+    return _wa(600, 0.17) * 0.8
 
 
 def msto_bip():
-    """A small soft 'wuf'."""
-    return _bark(300, 0.12, ((0, "u"), (0.4, "o"), (1, "u")), seed=9) * 0.72
+    """A tiny soft 'woo'."""
+    return _wa(470, 0.14, ((0, "u"), (0.5, "o"), (1, "u")), seed=9) * 0.72
 
 
 def msto_logo():
-    """Msto's signature: 'ruff, ruff, aroooo!' ending in a little howl."""
-    d = 0.5
+    """Msto's signature: 'wa, wa, woo-ooo!', a baby howl that wobbles a little."""
+    d = 0.52
     t = _t(d)
     p = t / d
-    f = np.interp(p, [0, 0.3, 0.65, 1], [235, 400, 415, 320]) * (1 + 0.02 * np.sin(2 * np.pi * 6 * t))
-    howl = _throat(f, ((0, "a"), (0.3, "o"), (1, "u")), d, np.interp(p, [0, 0.12, 0.7, 1], [0, 1, 0.85, 0]), breath=0.05)
-    return _place([(0.0, _bark(330, 0.13), 0.9), (0.17, _bark(380, 0.13, seed=8), 0.95), (0.34, howl, 1.0)], 0.86) * 0.88
+    f = np.interp(p, [0, 0.3, 0.6, 1], [430, 640, 650, 540]) * (1 + 0.018 * np.sin(2 * np.pi * 6 * t) * np.clip(p * 3 - 1, 0, 1))
+    howl = _cub(f, ((0, "u"), (0.3, "o"), (1, "u")), d, np.interp(p, [0, 0.15, 0.7, 1], [0.3, 1, 0.85, 0.1]))
+    return _place([(0.0, _wa(520, 0.14), 0.8), (0.17, _wa(580, 0.14, seed=8), 0.85), (0.34, howl, 1.0)], 0.88) * 0.85
 
 
 def msto_hmm():
-    """A low curious 'rrr-mmm?' with a soft growl."""
-    d = 0.6
-    t = _t(d)
-    p = t / d
-    f = np.interp(p, [0, 0.6, 1], [135, 128, 205])
-    return _throat(f, ((0, "o"), (0.35, "m"), (1, "m")), d, np.sin(np.pi * np.clip(p, 0, 1)) ** 0.6, breath=0.06, growl=0.55, growl_hz=24) * 0.55
+    """A curious little 'oh-oh?': two soft hums, the second one rising."""
+    def hum(f0, f1, d):
+        p = _t(d) / d
+        return _cub(f0 * (f1 / f0) ** p, ((0, "u"), (0.5, "o"), (1, "o")), d, np.sin(np.pi * np.clip(p, 0.02, 0.98)) ** 0.6, breath=0.03, purr=0.1)
+    return _place([(0.0, hum(228, 214, 0.22), 0.85), (0.27, hum(236, 318, 0.30), 1.0)], 0.6) * 0.62
 
 
 def msto_gasp():
-    """A breathy surprised 'huh?!'"""
-    d = 0.24
-    t = _t(d)
-    p = t / d
-    s = _throat(np.interp(p, [0, 1], [210, 340]), ((0, "e"), (1, "a")), d, (1 - np.exp(-t * 90)) * np.exp(-p * 1.8), breath=0.55)
-    return s * 0.85
+    """A surprised 'ooh!'"""
+    d = 0.26
+    p = _t(d) / d
+    return _cub(np.interp(p, [0, 0.6, 1], [390, 600, 640]), ((0, "u"), (0.6, "o"), (1, "a")), d, np.interp(p, [0, 0.25, 1], [0.4, 1, 0.4]), breath=0.16) * 0.78
 
 
 def msto_yay():
-    """Happy 'arf, arf, awoo!'"""
-    d = 0.34
+    """Happy 'wa-wa-weee!'"""
+    d = 0.36
     t = _t(d)
     p = t / d
-    f = np.interp(p, [0, 0.35, 1], [260, 450, 390]) * (1 + 0.02 * np.sin(2 * np.pi * 7 * t))
-    woo = _throat(f, ((0, "a"), (0.4, "o"), (1, "u")), d, np.interp(p, [0, 0.12, 0.7, 1], [0, 1, 0.8, 0]), breath=0.06)
-    return _place([(0.0, _bark(420, 0.13), 0.9), (0.16, _bark(460, 0.13, seed=8), 0.95), (0.32, woo, 1.0)], 0.68) * 0.88
+    f = np.interp(p, [0, 0.4, 1], [500, 720, 660]) * (1 + 0.015 * np.sin(2 * np.pi * 7 * t))
+    wee = _cub(f, ((0, "u"), (0.35, "a"), (1, "e")), d, np.interp(p, [0, 0.15, 0.7, 1], [0.3, 1, 0.8, 0.1]))
+    return _place([(0.0, _wa(540, 0.14), 0.8), (0.16, _wa(600, 0.14, seed=8), 0.85), (0.32, wee, 1.0)], 0.7) * 0.85
 
 
 def msto_giggle():
-    """A dog-like panting laugh: 'heh-heh-heh-heh', more air than tone."""
+    """A baby laugh: 'heh-heh-hee-hee', soft and bouncy."""
     parts = []
-    for i in range(4):
-        d = 0.1
-        t = _t(d)
-        parts.append((i * 0.135, _throat(250 - 12 * i + 40 * (t / d), ((0, "e"), (1, "a")), d,
-                                         np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.8, breath=0.7, seed=20 + i), 1 - 0.1 * i))
-    return _place(parts, 0.56) * 0.82
+    for i, top in enumerate((520, 560, 600, 560)):
+        d = 0.11
+        p = _t(d) / d
+        parts.append((i * 0.135, _cub(top * (1.06 - 0.16 * p), ((0, "a"), (1, "e")), d, np.sin(np.pi * np.clip(p, 0.03, 0.97)) ** 0.7,
+                                      breath=0.2, seed=20 + i), 1 - 0.08 * i))
+    return _place(parts, 0.56) * 0.78
 
 
 # ---------- taking turns ----------

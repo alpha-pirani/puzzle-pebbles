@@ -44,7 +44,7 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 
 - Sound effects only: no music, no voice.
 - The videos teach and entertain: no dancing or anything like it.
-- Pebble sounds small, high and glassy; Msto sounds low, warm and furry (a soft bark). They take turns and never
+- Pebble sounds small, high and glassy; Msto sounds like a soft fox cub, round and lower (wa, woo). They take turns and never
   talk over each other (`sfx.take_turns`).
 - Every video carries the small round Pebble and Msto badge (`watermark.png`, drawn by `avatar.py`).
 - The channel is set to "Made for kids"; never change it.

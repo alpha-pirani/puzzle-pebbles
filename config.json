@@ -52,7 +52,7 @@
     "marathon": {
       "title": "Puzzle Marathon",
       "format": "long",
-      "rev": 2,
+      "rev": 3,
       "days": [
         "Sat"
       ],
@@ -62,7 +62,7 @@
     "playtime": {
       "title": "Pebble and Msto Playtime",
       "format": "long",
-      "rev": 3,
+      "rev": 4,
       "days": [
         "Wed"
       ],
