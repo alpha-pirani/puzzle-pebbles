@@ -22,9 +22,18 @@ jobs:
           if git fetch --depth 1 origin videos; then git worktree add --detach prev FETCH_HEAD; else mkdir prev; fi
 
       - name: Install tools
+        timeout-minutes: 14
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          # Ubuntu's package servers sometimes hang: stop after 3 minutes and try again
+          for try in 1 2 3 4; do
+            sudo timeout -k 5 60 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update -qq || true
+            if sudo timeout -k 5 180 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y -qq --no-install-recommends ffmpeg libcairo2 fontconfig > /dev/null; then break; fi
+            echo "Try $try did not work, trying again"
+            sudo dpkg --configure -a || true
+          done
+          ffmpeg -version | head -1
           sh setup.sh
 
       - name: Render the next Shorts
