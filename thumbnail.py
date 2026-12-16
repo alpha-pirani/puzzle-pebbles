@@ -3,10 +3,11 @@
   python3 thumbnail.py marathon 1 out/marathon-001.jpg     one thumbnail
   python3 thumbnail.py check 60                            test that 60 weeks in a row all look different
 
-Every week looks different. The marathon shows a real puzzle from that episode and rotates its background color,
-headline and expressions; the playtime rotates its games, sky color and headline.
+Style: one short question in a colored band (the key word in yellow), a few big pictures with a white sticker rim,
+and Pebble or Msto. Every week the layout, the colors and the pictures change. The marathon shows pictures from
+that episode's own puzzles, the playtime shows one of its games.
 """
-import math
+import functools
 import os
 import random
 import sys
@@ -15,168 +16,204 @@ import cairocffi as cairo
 import cv2
 import numpy as np
 
+import count
 import items
+import playtime as P
 import render as R
+from art import NAVY, WHITE, arr, glow, hexc, msto, pattern, peb, rich, sticker, surf
 
 W, H = 1920, 1080
-hexc, NAVY, WHITE = R.hexc, R.NAVY, R.WHITE
 SERIES = ("marathon", "playtime")
+BAND = 218
+# band color, its dark end, background light, background dark
+THEMES = [("#FF4D6D", "#E02B50", "#3DB8FF", "#0B62D6"), ("#FF8A1F", "#F06A00", "#A07BFF", "#4B27C9"),
+          ("#7A4DF2", "#5B2FD6", "#FFD84D", "#FF9A0D"), ("#12A85A", "#0B8A47", "#FF9AC0", "#E93F86"),
+          ("#1F6BFF", "#0F4FD6", "#5FE08A", "#12A85A"), ("#E93F86", "#C92470", "#4FE3D8", "#0E9C9A")]
+YEL, WHT = "#FFE14D", "#FFFFFF"
 
 
-def words(cr, s, x, y, size, fill, rot=0.0):
-    """Headline with a thick dark outline, so it reads at phone size on any background."""
-    R.text(cr, s, x, y + size * 0.05, size, NAVY, outline=NAVY, ow=size * 0.25, rot=rot)
-    R.text(cr, s, x, y, size, fill, outline=NAVY, ow=size * 0.2, rot=rot)
+# ---------------------------------------------------------------- shared parts
+def base(cr, th):
+    glow(cr, W, H, THEMES[th][2], THEMES[th][3], 960, 660, 1150)
+    pattern(cr, W, H, 0.10, 190, th + 2)
+
+
+LABELS = []      # texts drawn after the picture: (function, x, y, mirrored with the picture or not)
+
+
+def header(th, white, yellow):
+    LABELS.append((lambda cr, x, y: band(cr, th, white, yellow), 0, 0, False))
+
+
+def band(cr, th, white, yellow):
+    """The question band across the top."""
+    cr.set_source_rgba(0.03, 0.05, 0.2, 0.28); cr.rectangle(0, 0, W, BAND + 16); cr.fill()
+    g = cairo.LinearGradient(0, 0, 0, BAND)
+    g.add_color_stop_rgb(0, *hexc(THEMES[th][0])); g.add_color_stop_rgb(1, *hexc(THEMES[th][1]))
+    cr.set_source(g); cr.rectangle(0, 0, W, BAND); cr.fill()
+    rich(cr, [(white, WHT), (yellow, YEL)], 960, BAND / 2 + 2, 196, 1830, ow=0.15)
+
+
+def st(cr, fn, edge=13):
+    sticker(cr, W, H, fn, edge)
+
+
+def big(c, kind, x, y, s, v="base", rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot); items.draw(kind, c, s, v); c.restore()
+
+
+def mark(x, y, t="?", r=70, col="#FFD93B", flip=True):
+    LABELS.append((lambda cr, xx, yy: dot(cr, xx, yy, t, r, col), x, y, flip))
+
+
+def dot(cr, x, y, t, r, col):
+    for dy, rr, c, a in ((10, r + 10, (0.03, 0.05, 0.2), 0.3), (0, r + 10, WHITE, 1), (0, r, hexc(col), 1)):
+        cr.new_path(); cr.set_source_rgba(*c, a); cr.arc(x, y + dy, rr, 0, 7); cr.fill()
+    R.text(cr, t, x, y + 3, r * 1.45, NAVY)
+
+
+def panel(cr, x, y, w, h, light, dark):
+    cr.set_source_rgba(0.03, 0.05, 0.2, 0.28); R.rrect(cr, x - 12, y - 2, w + 24, h + 24, 56); cr.fill()
+    cr.set_source_rgb(*WHITE); R.rrect(cr, x - 12, y - 12, w + 24, h + 24, 56); cr.fill()
+    g = cairo.RadialGradient(x + w / 2, y + h / 2, 0, x + w / 2, y + h / 2, h * 0.75)
+    g.add_color_stop_rgb(0, *hexc(light)); g.add_color_stop_rgb(1, *hexc(dark))
+    R.rrect(cr, x, y, w, h, 44); cr.set_source(g); cr.fill()
 
 
 # ---------------------------------------------------------------- Puzzle Marathon
-# background light, background dark, color of the first headline line
-THEMES = [("#4CC3FF", "#1E8FE6", "#FFD93B"), ("#FFC940", "#FF9A1F", "#FFFFFF"), ("#7BDC6A", "#2FAE57", "#FFE24A"),
-          ("#FF8FB8", "#F0518B", "#FFE24A"), ("#A98BFF", "#7450E8", "#FFE24A"), ("#FF8A73", "#E8452F", "#FFE24A"),
-          ("#6E8CFF", "#3A4FDB", "#FFD93B")]
-# card, (line, size, y) twice. {c} is the number of puzzles in the video
-HEADS = [("odd", ("{c}", 330, 215), ("PUZZLES!", 190, 455)), ("count", ("HOW", 250, 190), ("MANY?", 240, 440)),
-         ("odd", ("FIND", 270, 200), ("IT!", 290, 450)), ("count", ("COUNT", 230, 195), ("IT!", 290, 450))]
-# Pebble's mood, arms and magnifier, Msto's mood
-FACES = [("surprise", "up", 0.0, "happy"), ("search", "side", 1.0, "surprise"), ("cheer", "up", 0.0, "happy"),
-         ("think", "side", 0.0, "think"), ("cheer", "wave", 0.0, "surprise")]
+LAYOUTS = ["solve", "odd_row", "how_many", "odd_grid", "count_the"]
 
 
-def rays(cr, cx, cy, light, dark, n=18):
-    cr.set_source_rgb(*hexc(dark)); cr.paint()
-    cr.set_source_rgb(*hexc(light))
-    for i in range(n):
-        a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 0.5) / n
-        cr.move_to(cx, cy); cr.line_to(cx + 2600 * math.cos(a), cy + 2600 * math.sin(a))
-        cr.line_to(cx + 2600 * math.cos(b), cy + 2600 * math.sin(b)); cr.close_path(); cr.fill()
-    g = cairo.RadialGradient(cx, cy, 0, cx, cy, 900)
-    g.add_color_stop_rgba(0, 1, 1, 1, 0.55); g.add_color_stop_rgba(1, 1, 1, 1, 0)
-    cr.set_source(g); cr.paint()
-
-
-def pick_level(n):
-    """A puzzle from episode n for the card. Its picture is not one the last four thumbnails used, nor the one from
-    the last time this color and headline came together."""
-    cycle = math.lcm(len(THEMES), len(HEADS))
+@functools.lru_cache(None)
+def puzzles(n):
     import marathon as M
-    used, L = [], None
+    return M.plan(n)
+
+
+def episode_pictures(n):
+    """For episode n: (kind with one odd color, its odd place, a kind to count, how many), taken from its own puzzles
+    and different from the pictures of the last three thumbnails."""
+    used, out, levels = [], None, []
     for e in range(1, n + 1):
-        card = HEADS[(e - 1) % len(HEADS)][0]
-        levels = M.plan(e)
-        if card == "odd":
-            opts = [l for l in levels if l.get("odd_type") == "color"]
-        else:
-            opts = [l for l in levels if l.get("objs") and l["diff"] != "HARD"]
-        avoid = used[-4:] + used[-cycle:][:1] * (e > cycle)
-        L = next((l for l in opts if l["kind"] not in avoid), opts[0])
-        used.append(L["kind"])
-    return L, len(levels)
+        levels = puzzles(e)
+        avoid = [k for pair in used[-3:] for k in pair]
+        o = [l for l in levels if l.get("odd_type") == "color"]
+        c = [l for l in levels if l.get("objs") and 4 <= l["answer"] <= 6]
+        a = next((l for l in o if l["kind"] not in avoid), o[0])
+        b = next((l for l in c if l["kind"] not in avoid + [a["kind"]]), c[0])
+        used.append((a["kind"], b["kind"])); out = (a["kind"], a["odd"], b["kind"], b["answer"])
+    return out, len(levels)
 
 
 def marathon(cr, n):
-    import playtime as P
-    L, total = pick_level(n)
-    light, dark, col = THEMES[(n - 1) % len(THEMES)]
-    card, *lines = HEADS[(n - 1) % len(HEADS)]
-    rays(cr, 560, 560, light, dark)
-    cr.save(); cr.translate(535, 555); cr.rotate(-0.045)
-    R.rrect(cr, -450, -430, 900, 900, 70); cr.set_source_rgba(0.05, 0.12, 0.25, 0.28); cr.fill()
-    R.rrect(cr, -450, -455, 900, 900, 70); cr.set_source_rgb(*WHITE); cr.fill()
-    if card == "odd":
-        for i in range(9):
-            cr.save(); cr.translate(-275 + 275 * (i % 3), -280 + 275 * (i // 3))
-            items.draw(L["kind"], cr, 245, L["odd_type"] if i == L["odd"] else "base")
-            cr.restore()
+    (odd, at, many, k), total = episode_pictures(n)
+    th, lay = (n - 1) % len(THEMES), LAYOUTS[(n - 1) % len(LAYOUTS)]
+    base(cr, th)
+    name = count.PLURAL[many].upper()
+    if lay == "solve":
+        for i, (l, d) in enumerate((("#FFF0B8", "#FFC233"), ("#C9F5FF", "#3DB8FF"), ("#FFD3E4", "#FF6FA5"))):
+            panel(cr, 70 + i * 605, 300, 570, 560, l, d)
+
+        def pics(c):
+            for i in range(4):
+                big(c, odd, 215 + 280 * (i % 2), 440 + 270 * (i // 2), 235, "color" if i == 3 else "base")
+            for x, y in ((820, 430), (1100, 430), (960, 655)):
+                big(c, many, x, y, 245)
+        st(cr, pics, 10)
+        LABELS.append((lambda c, x, y: R.text(c, "?", x, y, 470, WHITE, outline=NAVY, ow=46), 1565, 590, True))
+        st(cr, lambda c: (peb(c, 660, 930, 1.35, "cheer", "up", (0, -0.4)), msto(c, 1290, 890, 0.50, "happy")))
+        header(th, "CAN YOU SOLVE ", "%d?" % total)
+    elif lay == "odd_row":
+        st(cr, lambda c: [big(c, odd, 285 + 450 * i, 530, 425, "color" if i == at % 4 else "base") for i in range(4)], 15)
+        st(cr, lambda c: peb(c, 960, 968, 1.95, "idle", "up", (0.35, -0.8), 1.0))
+        header(th, "FIND THE ", "ODD ONE")
+    elif lay == "odd_grid":
+        st(cr, lambda c: [big(c, odd, 720 + 400 * (i % 3), 455 + 365 * (i // 3), 350, "color" if i == at % 6 else "base") for i in range(6)], 14)
+        st(cr, lambda c: msto(c, 300, 770, 0.82, "surprise", True))
+        header(th, "WHICH ONE IS ", "ODD?")
     else:
-        x, y, w, h = R.CARD
-        cr.save(); cr.translate(0, -5); cr.scale(890 / w, 890 / h); cr.translate(-x - w / 2, -y - h / 2)
-        for o in L["objs"]:
-            cr.save(); cr.translate(o["x"], o["y"]); cr.rotate(o["rot"]); items.draw(o["kind"], cr, L["size"]); cr.restore()
-        cr.restore()
-    cr.restore()
-    for (s, size, y), fill, rot in zip(lines, (hexc(col), WHITE), (-0.04, 0.02)):
-        words(cr, s.format(c=total), 1440, y, size, fill, rot)
-    mood, arms, lens, fox = FACES[(n - 1) % len(FACES)]
-    pebble(cr, 1230, 1010, 1.62, mood, arms, (-0.75, -0.05), lens)
-    P.msto(cr, 1650, 1015, 0.46, 0.6, fox)
+        left = lay == "count_the"          # the friend sits on the left or on the right
+        dx = 640 if left else 0
+        pts = [(250, 470), (610, 400), (980, 480), (430, 800), (800, 830), (1180, 800)][:k]
+        rots = (-0.12, 0.08, -0.05, 0.1, -0.1, 0.06)
+        st(cr, lambda c: [big(c, many, x + dx * 0.78, y, 330, "base", r) for (x, y), r in zip(pts, rots)], 15)
+        if left:
+            st(cr, lambda c: peb(c, 265, 790, 2.15, "think", "side", (0.7, -0.2)))
+            header(th, "COUNT THE ", name + "!")
+        else:
+            st(cr, lambda c: msto(c, 1572, 745, 0.92, "think"))
+            mark(1262, 560, "?", 82)
+            header(th, "HOW MANY ", name + "?")
 
 
 # ---------------------------------------------------------------- Pebble and Msto Playtime
-SKIES = ["#2FA4F5", "#FF7EB0", "#8E6BF0", "#FF9A3D", "#14B8B0"]
 GAMES = ["hide", "ball", "balloon", "cups", "tower"]
-LINES = dict(hide=[("HIDE & SEEK!", 250), ("FIND MSTO!", 280)], ball=[("LET'S PLAY!", 270), ("CATCH!", 310)],
-             balloon=[("POP! POP!", 280), ("BALLOONS!", 280)], cups=[("WHERE IS IT?", 250), ("WHICH CUP?", 260)],
-             tower=[("BUILD IT!", 290), ("SO TALL!", 300)])
-
-
-def pebble(cr, x, gy, s, mood, arms, look, lens=0.0, jump=0.0):
-    import playtime as P
-    s *= P.PEB_K
-    P.shadow(cr, x, gy, 100 * s, 1 - jump / 600)
-    cr.save(); cr.translate(x, gy - jump - 82 * s)
-    R.pebble2(cr, 0, 0, s, 0.6, mood, look, arms, lens, wave=1.2, shadow=False)
-    cr.restore()
 
 
 def playtime(cr, n):
-    import playtime as P
     rng = random.Random(7919 * n)
-    game, alt = GAMES[(n - 1) % len(GAMES)], (n - 1) // len(GAMES) % 2
-    sky = hexc(SKIES[(n - 1 + (n - 1) // len(GAMES)) % len(SKIES)])
-    gy = 1000
-    cr.set_source_rgb(*hexc("#9ED8FF")); cr.paint()
-    cr.save(); cr.translate(0, 90); P.background(cr, 0.0); cr.restore()
-    g = cairo.LinearGradient(0, 0, 0, 620)
-    g.add_color_stop_rgba(0, *sky, 1); g.add_color_stop_rgba(0.45, *sky, 0.75); g.add_color_stop_rgba(1, *sky, 0)
-    cr.set_source(g); cr.rectangle(0, 0, W, 620); cr.fill()
-    line, size = LINES[game][alt]
-    words(cr, line, 960, 190, size, hexc("#FFE24A") if n % 2 else WHITE, -0.02 if n % 2 else 0.02)
+    th, game, alt = (n + 3) % len(THEMES), GAMES[(n - 1) % len(GAMES)], (n - 1) // len(GAMES) % 2
     cols = P.COLORS[:]
-    if n > 1:
+    if n > len(GAMES):
         rng.shuffle(cols)
+    base(cr, th)
     if game == "hide":
-        if alt:
-            P.prop_bush(cr, 170, gy - 60, 1.15)
-            P.msto(cr, 1410, gy - 130, 0.56, 0.6, "surprise")
-            P.prop_box(cr, 1410, gy + 40, 1.45); P.prop_box(cr, 1755, gy + 10, 0.95)
-        else:
-            P.prop_tree(cr, 190, gy - 70, 1.25)
-            P.msto(cr, 1400, gy - 95, 0.56, 0.6, "happy")
-            for x, dy, k in ((1260, 40, 1.2), (1640, 40, 1.2), (1450, 60, 1.25)):
-                P.prop_bush(cr, x, gy + dy, k)
-        pebble(cr, 650, gy, 2.5 / P.PEB_K, "search", "side", (0.7, -0.1), 1.0)
+        places, hide = ["bush", "box", "tree"], ("bush", "box")[alt]
+        if n > 1:
+            rng.shuffle(places)
+        for i, (l, d) in enumerate((("#E6FFD8", "#7BDC6A"), ("#FFF0B8", "#FFC233"), ("#D6EEFF", "#4CB6FF"))):
+            panel(cr, 70 + i * 605, 300, 570, 600, l, d)
+
+        def props(c):
+            for i, p in enumerate(places):
+                x = 355 + 605 * i
+                if p == hide:
+                    msto(c, x, 622 if p == "bush" else 648, 0.6, "smile")      # only the ears show
+                {"bush": lambda: P.prop_bush(c, x, 845, 1.42), "box": lambda: P.prop_box(c, x, 845, 1.35),
+                 "tree": lambda: P.prop_tree(c, x, 850, 1.02)}[p]()
+        st(cr, props, 12)
+        for x in (657, 1263):
+            mark(x, 585, "?", 62)
+        st(cr, lambda c: peb(c, 960, 985, 1.75, "idle", "side", (0.3, -0.5), 1.0))
+        header(th, *(("WHERE IS ", "MSTO?"), ("CAN YOU FIND ", "MSTO?"))[alt])
     elif game == "ball":
-        pebble(cr, 480, gy, 1.95, ("cheer", "surprise")[alt], "up", (0.6, -0.4), jump=60 * alt)
-        P.msto(cr, 1440, gy, 0.6, 0.6, ("happy", "surprise")[alt])
-        P.ball(cr, 975, 560, 135, rng.uniform(0, 1))
+        st(cr, lambda c: (peb(c, 400, 760, 2.5, ("cheer", "surprise")[alt], "up", (0.6, -0.4)),
+                          msto(c, 1530, 745, 0.88, ("happy", "surprise")[alt]), P.ball(c, 960, 610, 190, 0.5 if n == 2 else rng.uniform(0, 2))))
+        header(th, *(("COUNT THE ", "PASSES!"), ("HOW MANY ", "PASSES?"))[alt])
     elif game == "balloon":
-        for (x, y, r), col in zip(((770, 560, 105), (960, 470, 120), (1150, 580, 100), (960, 780, 95)), cols):
-            P.balloon(cr, x, y, r, col)
-        pebble(cr, 400, gy, 1.9, ("surprise", "cheer")[alt], "up", (0.7, -0.4))
-        P.msto(cr, 1530, gy, 0.6, 0.6, ("surprise", "happy")[alt])
+        pts = [(560, 450), (760, 640), (960, 440), (1160, 640), (1360, 450)]
+        pts = pts[alt:] if alt else pts
+        st(cr, lambda c: [P.balloon(c, x, y, 148, col) for (x, y), col in zip(pts, cols)], 14)
+        st(cr, lambda c: (peb(c, 285, 820, 2.0, ("surprise", "cheer")[alt], "up", (0.7, -0.5)), msto(c, 1625, 800, 0.72, ("surprise", "happy")[alt])))
+        header(th, *(("HOW MANY ", "BALLOONS?"), ("COUNT THE ", "BALLOONS!"))[alt])
     elif game == "cups":
-        for i, x in enumerate((720, 960, 1200)):
-            P.shadow(cr, x, gy, 120)
-            up = 150 if alt and i == n % 3 else 0
-            if up:
-                P.ball(cr, x, gy - 55, 55, 0.4)
-            P.cup(cr, x, gy - up, cols[i], 225, 290)
-        pebble(cr, 360, gy, 1.75, ("think", "surprise")[alt], ("side", "up")[alt], (0.7, -0.2))
-        P.msto(cr, 1580, gy, 0.56, 0.6, ("think", "happy")[alt])
+        cup = ["#FF4D5E", "#FFC233", "#3D9BFF"] if n <= len(GAMES) else cols
+        st(cr, lambda c: [P.cup(c, x, 940, col, 360, 470) for x, col in zip((560, 960, 1360), cup)], 15)
+        for x, t in ((560, "1"), (960, "2"), (1360, "3")):
+            mark(x, 640, t, 70, "#FFFFFF", False)
+        st(cr, lambda c: (peb(c, 218, 845, 1.7, ("think", "idle")[alt], "side", (0.8, -0.1), alt), msto(c, 1700, 800, 0.58, ("think", "surprise")[alt])))
+        header(th, *(("WHERE IS THE ", "BALL?"), ("WHICH CUP HAS ", "IT?"))[alt])
     else:
-        for i in range(5 + alt):
-            P.block(cr, 960 + (14 if i % 2 else -14), gy - 55 - i * 104, 300, 100, cols[i % len(cols)])
-        pebble(cr, 440, gy, 1.9, ("cheer", "surprise")[alt], "up", (0.7, -0.4))
-        P.msto(cr, 1490, gy, 0.58, 0.6, ("happy", "surprise")[alt])
+        high = 6 - alt
+        st(cr, lambda c: [P.block(c, 960 + (24 if i % 2 else -24), 985 - i * 124, 470, 120, cols[(i * 2 + i // 3) % 6]) for i in range(high)], 13)
+        st(cr, lambda c: (peb(c, 400, 790, 2.35, ("idle", "surprise")[alt], "up", (0.7, -0.4)), msto(c, 1530, 745, 0.86, ("happy", "surprise")[alt])))
+        header(th, *(("COUNT THE ", "BLOCKS!"), ("HOW MANY ", "BLOCKS?"))[alt])
 
 
 # ---------------------------------------------------------------- output
 def draw(sid, n):
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    {"marathon": marathon, "playtime": playtime}[sid](cairo.Context(s), n)
-    s.flush()
-    im = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(H, W, 4)[:, :, :3]
-    return cv2.resize(im, (1280, 720), interpolation=cv2.INTER_AREA)
+    """Colors and layouts come back together after 30 weeks; then the picture is mirrored, so 60 weeks all differ."""
+    mirror = (n - 1) // 30 % 2 == 1
+    s, cr = surf(W, H)
+    LABELS.clear()
+    {"marathon": marathon, "playtime": playtime}[sid](cr, n)
+    if mirror:
+        flat = np.ascontiguousarray(arr(s)[:, ::-1])
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H, bytearray(flat.tobytes()), W * 4)
+        cr = cairo.Context(s)
+    for fn, x, y, flip in LABELS:
+        cr.new_path(); fn(cr, W - x if mirror and flip else x, y)
+    return cv2.resize(arr(s)[:, :, :3], (1280, 720), interpolation=cv2.INTER_AREA)
 
 
 def build(sid, n, path):
