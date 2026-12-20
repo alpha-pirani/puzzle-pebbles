@@ -60,7 +60,10 @@ def build(sid, n, outdir, workers=2):
     scenes = mod.build_scenes()
     events, total = mod.register_all(scenes)
     S = sounds()
-    events = sfx.take_turns(events, {k: len(v) / sfx.SR for k, v in S.items()})
+    # Msto is a quiet sidekick: only the key moments (intro/outro, big reveal, cheer), and softer than Pebble
+    keep = ("msto_logo", "msto_gasp", "msto_yay")
+    events = [(t, nm, g * (0.5 if nm.startswith("msto_") else 1.0), p) for t, nm, g, p in events
+              if not nm.startswith("msto_") or nm in keep or (nm == "msto_yip" and g >= 0.9)]
     mix = sfx.mix([(t, S[nm], g, max(-1, min(1, p))) for t, nm, g, p in events], total)
     wavfile.write(os.path.join(work, "sfx.wav"), sfx.SR, mix)
     with ProcessPoolExecutor(workers) as ex:
