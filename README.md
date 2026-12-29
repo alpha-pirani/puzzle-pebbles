@@ -37,3 +37,11 @@ Stills for checking: `python3 render.py still stills 1.6 9.4 25.6`.
 - `realistic.py`: shared helpers for the lifelike look (fur strokes, noise texture, ambient occlusion, realistic eyes).
 - `sheet4.py`, `msto_sheet.py`, `duo.py`: draw the expression sheets and the Pebble & Msto picture. Needs opencv-python-headless too.
 - Older looks kept for reference: `pebble2.py` (flat), `pebble3.py` (soft 3D), `friends.py` (Dot and Rolo, to be restyled).
+
+## Since January 2027 (formats that grow in this niche)
+
+- `guess.py`: Guess the...! Shorts, four a week. 15 topics, three ways to hide the picture (shadow, close-up, tiles). No intro.
+- `iq.py`: Kids IQ Quiz, the Saturday long video. 60 picture questions of eight kinds, easy to hard, about 11 minutes.
+- `pics.py`: about 200 pictures from Microsoft Fluent Emoji (MIT license, https://github.com/microsoft/fluentui-emoji),
+  downloaded from npm by `setup.sh` into `pics/`.
+- `count-it`, `what-comes-next` and `marathon` ended on 2026-12-31 (`until` in config.json).

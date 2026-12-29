@@ -114,7 +114,8 @@ def release_dates(cfg, count, series="odd-one-out"):
     day = dt.date.fromisoformat(sc.get("from", sc["first_release"]))
     wanted = {d.lower()[:3] for d in sc["days"]}
     days = {dt.date.fromisoformat(d) for d in sc.get("extra", [])}
-    while len(days) < count:
+    until = dt.date.fromisoformat(sc["until"]) if "until" in sc else None     # last day of a series that has ended
+    while len(days) < count and not (until and day > until):
         if day.strftime("%a").lower() in wanted:
             days.add(day)
         day += dt.timedelta(days=1)
@@ -122,7 +123,9 @@ def release_dates(cfg, count, series="odd-one-out"):
 
 
 def release_date(n, cfg, series="odd-one-out"):
-    return release_dates(cfg, n, series)[n - 1]
+    """None when the series has ended before episode n."""
+    d = release_dates(cfg, n, series)
+    return d[n - 1] if len(d) >= n else None
 
 
 def next_episode_after(now_utc, cfg, lead_hours=20, series="odd-one-out"):
@@ -130,6 +133,8 @@ def next_episode_after(now_utc, cfg, lead_hours=20, series="odd-one-out"):
     n = 1
     while True:
         when = release_date(n, cfg, series)
+        if when is None:
+            raise ValueError(series + " has ended")
         if when >= now_utc + dt.timedelta(hours=lead_hours):
             return n, when
         n += 1

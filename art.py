@@ -144,3 +144,9 @@ def save(s, path, size=None, q=93):
     if not cv2.imwrite(path, im, [cv2.IMWRITE_JPEG_QUALITY, q] if path.endswith("jpg") else []):
         raise RuntimeError("could not write " + path)
     return im
+
+
+# band color, its dark end, background light, background dark
+THEMES_IQ = [("#FF4D6D", "#E02B50", "#3DB8FF", "#0B62D6"), ("#FF8A1F", "#F06A00", "#A07BFF", "#4B27C9"),
+          ("#7A4DF2", "#5B2FD6", "#FFD84D", "#FF9A0D"), ("#12A85A", "#0B8A47", "#FF9AC0", "#E93F86"),
+          ("#1F6BFF", "#0F4FD6", "#5FE08A", "#12A85A"), ("#E93F86", "#C92470", "#4FE3D8", "#0E9C9A")]

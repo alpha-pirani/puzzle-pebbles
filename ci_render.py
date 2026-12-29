@@ -32,7 +32,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     os.makedirs(a.out, exist_ok=True)
     workers = max(2, os.cpu_count() or 2)
-    index = []
+    index, failed = [], []
     try:
         with open(os.path.join(a.prev, "index.json")) as f:
             made = {e["video"]: e.get("rev", 1) for e in json.load(f)["episodes"]}
@@ -42,16 +42,22 @@ def main():
         n, rev = 1, cfg["series"][sid].get("rev", 1)
         while True:
             when = episode.release_date(n, cfg, sid)
-            if when > now + dt.timedelta(days=a.days_ahead):
+            if when is None or when > now + dt.timedelta(days=a.days_ahead):
                 break
             if when >= now - dt.timedelta(days=a.keep_days):
                 name = series.stem(sid, n) + ".mp4"
                 old = os.path.join(a.prev, name)
-                if os.path.exists(old) and made.get(name, 1) == rev:
+                if os.path.exists(old) and (made.get(name, 1) == rev or when < now):   # a released video never changes
                     shutil.copy(old, os.path.join(a.out, name))
                     print("reused", name, flush=True)
                 else:
-                    make_short.build(sid, n, a.out, workers)
+                    try:
+                        make_short.build(sid, n, a.out, workers)
+                    except Exception as err:   # one broken episode must never stop the others
+                        failed.append(name)
+                        print("FAILED", name, repr(err), flush=True)
+                        n += 1
+                        continue
                     print("rendered", name, flush=True)
                 meta = series.metadata(sid, n)
                 meta.update(video=name, publish_at_utc=when.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -66,11 +72,13 @@ def main():
                 index.append(meta)
             n += 1
     index.sort(key=lambda m: m["publish_at_utc"])
+    if not index:
+        sys.exit("nothing could be rendered")
     with open(os.path.join(a.out, "index.json"), "w") as f:
         json.dump(dict(updated_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"), channel_id=cfg.get("youtube_channel_id"),
                        category_id=cfg.get("youtube_category_id"), privacy=cfg.get("privacy"), episodes=index),
                   f, ensure_ascii=False, indent=2)
-    print(len(index), "episodes in index.json")
+    print(len(index), "episodes in index.json;", "failed: " + ", ".join(failed) if failed else "none failed")
 
 
 if __name__ == "__main__":

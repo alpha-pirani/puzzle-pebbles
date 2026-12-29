@@ -1,7 +1,7 @@
 """One place that knows every series: how to set it up, its YouTube text and its file names."""
 import episode
 
-SERIES = ["odd-one-out", "count-it", "what-comes-next", "marathon", "playtime"]
+SERIES = ["guess", "iq-quiz", "odd-one-out", "count-it", "what-comes-next", "marathon", "playtime"]
 
 
 def setup(sid, n):
@@ -14,11 +14,20 @@ def setup(sid, n):
         import playtime
         playtime.setup(n)
         return playtime
+    if sid == "guess":
+        import guess
+        guess.setup(n)
+        return guess
+    if sid == "iq-quiz":
+        import iq
+        iq.setup(n)
+        return iq
     import render
     if sid == "odd-one-out":
         render.set_levels(episode.plan(n))
         render.INTRO_LINES = [("FIND THE", 118), ("ODD ONE", 168), ("OUT!", 230)]
         render.OUTRO_LINES = ["How many", "did you find?"]
+        render.SKIP_INTRO = True      # the first puzzle is there at once
     elif sid == "count-it":
         import count
         render.set_levels(count.plan(n))
@@ -35,6 +44,12 @@ def setup(sid, n):
 
 
 def metadata(sid, n):
+    if sid == "guess":
+        import guess
+        return guess.metadata(n)
+    if sid == "iq-quiz":
+        import iq
+        return iq.metadata(n)
     if sid == "odd-one-out":
         return episode.metadata(n)
     if sid == "count-it":

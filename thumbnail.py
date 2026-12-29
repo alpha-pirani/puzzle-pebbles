@@ -18,12 +18,13 @@ import numpy as np
 
 import count
 import items
+import pics
 import playtime as P
 import render as R
 from art import NAVY, WHITE, arr, glow, hexc, msto, pattern, peb, rich, sticker, surf
 
 W, H = 1920, 1080
-SERIES = ("marathon", "playtime")
+SERIES = ("marathon", "playtime", "iq-quiz")
 BAND = 218
 # band color, its dark end, background light, background dark
 THEMES = [("#FF4D6D", "#E02B50", "#3DB8FF", "#0B62D6"), ("#FF8A1F", "#F06A00", "#A07BFF", "#4B27C9"),
@@ -200,13 +201,67 @@ def playtime(cr, n):
         header(th, *(("COUNT THE ", "BLOCKS!"), ("HOW MANY ", "BLOCKS?"))[alt])
 
 
+# ---------------------------------------------------------------- Kids IQ Quiz
+IQ_LAYOUTS = ["odd", "shadow", "next", "zoom", "count"]
+
+
+def iq_quiz(cr, n):
+    """One big question from this kind of quiz; the pictures come from a different topic every week."""
+    th, lay = (n - 1) % len(THEMES), IQ_LAYOUTS[(n - 1) % 5]
+    topics = list(pics.ITEMS)
+    t = topics[(n * 7 - 7) % len(topics)]
+    rng = random.Random(613 * n)
+    pool = [k for k in pics.ITEMS[t] if lay not in ("shadow",) or pics.NAME[k] not in pics.ROUND]
+    rng.shuffle(pool)
+    base(cr, th)
+    cols = (("#FFF0B8", "#FFC233"), ("#C9F5FF", "#3DB8FF"), ("#FFD3E4", "#FF6FA5"), ("#E6FFD8", "#7BDC6A"))
+    if lay == "odd":
+        import iq
+        other = rng.choice(sorted(x for x in topics if iq.GROUP[x] != iq.GROUP[t]))
+        four = pool[:3] + [rng.choice(list(pics.ITEMS[other]))]
+        rng.shuffle(four)
+        for i, k in enumerate(four):
+            panel(cr, 60 + i * 457, 330, 425, 470, *cols[i])
+        st(cr, lambda c: [pics.draw(c, k, 345, 272 + i * 457, 565) for i, k in enumerate(four)], 9)
+        for i in range(4):
+            mark(60 + i * 457 + 40, 345, "ABCD"[i], 50, flip=False)
+        st(cr, lambda c: (peb(c, 760, 955, 1.55, "think", "side", (0.2, -0.8), 1.0), msto(c, 1230, 955, 0.45, "think")))
+        header(th, "KIDS IQ ", "QUIZ!")
+    elif lay == "shadow":
+        panel(cr, 90, 300, 700, 700, "#FFFFFF", "#DCEBFA")
+        pics.shadow(cr, pool[0], 560, 440, 650)
+        three = pool[:3]; rng.shuffle(three)
+        st(cr, lambda c: [pics.draw(c, k, 300, 1010 + i * 330, 480) for i, k in enumerate(three)], 14)
+        st(cr, lambda c: (peb(c, 1070, 880, 1.8, "surprise", "up", (-0.6, -0.3)), msto(c, 1590, 905, 0.52, "surprise")))
+        header(th, "WHOSE ", "SHADOW?")
+    elif lay == "next":
+        a, b = pool[:2]
+        st(cr, lambda c: [pics.draw(c, k, 330, 235 + i * 362, 490) for i, k in enumerate((a, b, a, b))], 14)
+        LABELS.append((lambda c, x, y: R.text(c, "?", x, y, 400, WHITE, outline=NAVY, ow=46), 1690, 490, True))
+        st(cr, lambda c: (peb(c, 640, 890, 1.9, "think", "side", (0.7, -0.4), 1.0), msto(c, 1290, 915, 0.5, "happy")))
+        header(th, "WHAT COMES ", "NEXT?")
+    elif lay == "zoom":
+        cr.save(); cr.new_path(); cr.arc(960, 640, 372, 0, 7); cr.set_source_rgb(*WHITE); cr.fill()
+        cr.arc(960, 640, 340, 0, 7); cr.clip(); cr.set_source_rgb(*hexc("#EAF4FF")); cr.paint(); dx, dy = pics.detail(pool[0], .46); pics.draw(cr, pool[0], 1500, 960 - dx * 1500, 640 - dy * 1500); cr.restore()
+        mark(1290, 380, "?", 92)
+        st(cr, lambda c: (peb(c, 300, 800, 2.2, "search", "side", (0.8, -0.2), 1.0), msto(c, 1600, 770, 0.85, "think")))
+        header(th, "WHAT ", "IS IT?")
+    else:
+        import iq
+        k, c_ = pool[0], 5 + n % 3
+        pts = [(250, 470), (610, 400), (980, 480), (430, 800), (800, 830), (1180, 800), (1290, 430)][:c_]
+        st(cr, lambda c: [pics.draw(c, k, 310, x, y, r) for (x, y), r in zip(pts, (-.12, .08, -.05, .1, -.1, .06, .1))], 14)
+        st(cr, lambda c: msto(c, 1610, 760, 0.88, "think"))
+        header(th, "HOW MANY ", iq.many(k).upper() + "?")
+
+
 # ---------------------------------------------------------------- output
 def draw(sid, n):
     """Colors and layouts come back together after 30 weeks; then the picture is mirrored, so 60 weeks all differ."""
     mirror = (n - 1) // 30 % 2 == 1
     s, cr = surf(W, H)
     LABELS.clear()
-    {"marathon": marathon, "playtime": playtime}[sid](cr, n)
+    {"marathon": marathon, "playtime": playtime, "iq-quiz": iq_quiz}[sid](cr, n)
     if mirror:
         flat = np.ascontiguousarray(arr(s)[:, ::-1])
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H, bytearray(flat.tobytes()), W * 4)

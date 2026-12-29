@@ -9,7 +9,7 @@
     "odd-one-out": {
       "title": "Find the Odd One Out",
       "format": "short",
-      "rev": 2,
+      "rev": 3,
       "days": [
         "Mon",
         "Thu"
@@ -33,7 +33,8 @@
       "extra": [
         "2026-12-17"
       ],
-      "from": "2026-12-22"
+      "from": "2026-12-22",
+      "until": "2026-12-31"
     },
     "what-comes-next": {
       "title": "What Comes Next?",
@@ -47,7 +48,8 @@
       "extra": [
         "2026-12-18"
       ],
-      "from": "2026-12-23"
+      "from": "2026-12-23",
+      "until": "2026-12-31"
     },
     "marathon": {
       "title": "Puzzle Marathon",
@@ -57,7 +59,8 @@
         "Sat"
       ],
       "first_release": "2026-12-19",
-      "release_time": "09:00"
+      "release_time": "09:00",
+      "until": "2026-12-31"
     },
     "playtime": {
       "title": "Pebble and Msto Playtime",
@@ -67,6 +70,28 @@
         "Wed"
       ],
       "first_release": "2026-12-23",
+      "release_time": "09:00"
+    },
+    "guess": {
+      "title": "Guess the...!",
+      "format": "short",
+      "rev": 1,
+      "days": [
+        "Tue",
+        "Wed",
+        "Fri",
+        "Sat"
+      ],
+      "first_release": "2027-01-01"
+    },
+    "iq-quiz": {
+      "title": "Kids IQ Quiz",
+      "format": "long",
+      "rev": 1,
+      "days": [
+        "Sat"
+      ],
+      "first_release": "2027-01-02",
       "release_time": "09:00"
     }
   }

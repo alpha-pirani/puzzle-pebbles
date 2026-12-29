@@ -411,7 +411,8 @@ def idx_seed(L):
 INTRO = 2.7
 INTRO_LINES = [("FIND THE", 118), ("ODD ONE", 168), ("OUT!", 230)]
 OUTRO_LINES = ["How many", "did you find?"]
-OUTRO = 4.6
+OUTRO = 3.4
+SKIP_INTRO = False
 
 def draw_intro(cr, t, start, register):
     background(cr, start + t)
@@ -480,7 +481,7 @@ def draw_outro(cr, t, start, register):
 LEVEL_FN = None  # another series can swap in its own (draw function, length function)
 
 def build_scenes():
-    scenes = [("intro", INTRO, lambda cr, t, s, reg: draw_intro(cr, t, s, reg))]
+    scenes = [] if SKIP_INTRO else [("intro", INTRO, lambda cr, t, s, reg: draw_intro(cr, t, s, reg))]
     for i, L in enumerate(LEVELS):
         draw_fn, len_fn = L.get("fn") or (draw_level, level_len)
         scenes.append(("level%d" % (i + 1), len_fn(L), (lambda L, f: lambda cr, t, s, reg: f(cr, L, t, s, reg))(L, draw_fn)))
