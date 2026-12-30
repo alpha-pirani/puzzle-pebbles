@@ -232,7 +232,7 @@ def fox(mood="idle", look=(0, 0.1), seed=4):
     add_light(surf, allm, rim * 0.28, (255, 214, 150))
     # ---- face (crisp)
     cr.save(); head_xf(cr)
-    lid = {"idle": 0.0, "smile": 0.0, "surprise": 0.0, "think": 0.3, "happy": 0.0}.get(mood, 0.0)
+    lid = {"idle": 0.0, "smile": 0.0, "surprise": 0.0, "think": 0.3, "happy": 0.0, "sad": 0.25}.get(mood, 0.0)
     for side in (-1, 1):
         bl = cairo.RadialGradient(OX + side * 120, OY - 95, 4, OX + side * 120, OY - 95, 48)
         bl.add_color_stop_rgba(0, 1, 0.45, 0.5, 0.42); bl.add_color_stop_rgba(1, 1, 0.45, 0.5, 0)
@@ -272,6 +272,8 @@ def fox(mood="idle", look=(0, 0.1), seed=4):
         cr.new_path(); cr.move_to(OX - 34, OY - 52); cr.curve_to(OX - 30, OY - 10, OX + 30, OY - 10, OX + 34, OY - 52); cr.close_path()
         cr.set_source_rgb(*hexc("#4A1418")); cr.fill_preserve(); cr.save(); cr.clip()
         cr.set_source_rgb(*hexc("#E86A7A")); cr.save(); cr.translate(OX, OY - 22); cr.scale(20, 12); cr.new_path(); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); cr.fill(); cr.restore()
+    elif mood == "sad":
+        cr.new_path(); cr.move_to(OX - 26, OY - 30); cr.curve_to(OX - 12, OY - 48, OX + 12, OY - 48, OX + 26, OY - 30); cr.stroke()
     else:
         cr.new_path(); cr.move_to(OX, OY - 50); cr.curve_to(OX - 6, OY - 40, OX - 20, OY - 40, OX - 28, OY - 50); cr.stroke()
         cr.new_path(); cr.move_to(OX, OY - 50); cr.curve_to(OX + 6, OY - 40, OX + 20, OY - 40, OX + 28, OY - 50); cr.stroke()

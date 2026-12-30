@@ -31,7 +31,9 @@ It can also be started by hand: Actions > Render upcoming Shorts > Run workflow.
 ## Schedule (config.json)
 
 - Find the Odd One Out (Short): Monday, Thursday at 11:00 New York time (19:00 Baghdad in winter).
-- Guess the...! (Short): Tuesday, Wednesday, Friday, Saturday at 11:00 New York time.
+- Guess the...! (Short): Wednesday, Friday at 11:00 New York time.
+- What Should Pebble Do? (Short): Tuesday, Saturday at 11:00 New York time.
+- Good Choices with Pebble and Msto (about 4 minutes, 16:9): once, Sunday 10 January 2027 at 09:00 New York time.
 - Kids IQ Quiz (about 11 minutes, 16:9): Saturday at 09:00 New York time.
 - Pebble and Msto Playtime (about 5.5 minutes, 16:9, learning games): Wednesday at 09:00 New York time,
   two hours before that day's Short.

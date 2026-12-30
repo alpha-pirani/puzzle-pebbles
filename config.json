@@ -77,10 +77,8 @@
       "format": "short",
       "rev": 1,
       "days": [
-        "Tue",
         "Wed",
-        "Fri",
-        "Sat"
+        "Fri"
       ],
       "first_release": "2027-01-01"
     },
@@ -93,6 +91,27 @@
       ],
       "first_release": "2027-01-02",
       "release_time": "09:00"
+    },
+    "choice": {
+      "title": "What Should Pebble Do?",
+      "format": "short",
+      "rev": 1,
+      "days": [
+        "Tue",
+        "Sat"
+      ],
+      "first_release": "2027-01-02"
+    },
+    "choice-long": {
+      "title": "Good Choices with Pebble and Msto",
+      "format": "long",
+      "rev": 1,
+      "days": [
+        "Sun"
+      ],
+      "first_release": "2027-01-10",
+      "release_time": "09:00",
+      "until": "2027-01-10"
     }
   }
 }

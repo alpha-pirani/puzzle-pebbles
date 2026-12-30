@@ -787,7 +787,7 @@ def metadata(n):
     desc = [f"Playtime #{n}: Pebble and Msto the fox play {len(ROUNDS)} learning games together: " + ", ".join(g["chapter"].lower() for g, _ in ROUNDS) + ".", "",
             "Count along, watch closely and remember where the ball is. No talking and no music, just playful sounds. Made for kids ages 3 to 8.",
             "Pause any time to play along.", ""] + chapters + [
-            "", "New Playtime every Wednesday, a Kids IQ Quiz every Saturday and a new puzzle Short six days a week on Puzzle Pebbles.", "",
+            "", "New Playtime every Wednesday, a Kids IQ Quiz every Saturday and a new puzzle or story Short six days a week on Puzzle Pebbles.", "",
             "#kidsgames #hideandseek #playtime #counting #cartoonsforkids"]
     tags = ["kids games", "hide and seek for kids", "games for kids", "pebble and msto", "playtime for kids", "counting for kids",
             "memory game for kids", "cups game for kids", "balloon pop for kids", "no talking videos for kids", "calm videos for toddlers",

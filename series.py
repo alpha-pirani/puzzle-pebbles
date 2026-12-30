@@ -1,7 +1,7 @@
 """One place that knows every series: how to set it up, its YouTube text and its file names."""
 import episode
 
-SERIES = ["guess", "iq-quiz", "odd-one-out", "count-it", "what-comes-next", "marathon", "playtime"]
+SERIES = ["choice", "choice-long", "guess", "iq-quiz", "odd-one-out", "count-it", "what-comes-next", "marathon", "playtime"]
 
 
 def setup(sid, n):
@@ -18,6 +18,14 @@ def setup(sid, n):
         import guess
         guess.setup(n)
         return guess
+    if sid == "choice":
+        import choice
+        choice.setup(n)
+        return choice
+    if sid == "choice-long":
+        import choice_long
+        choice_long.setup(n)
+        return choice_long
     if sid == "iq-quiz":
         import iq
         iq.setup(n)
@@ -44,6 +52,12 @@ def setup(sid, n):
 
 
 def metadata(sid, n):
+    if sid == "choice":
+        import choice
+        return choice.metadata(n)
+    if sid == "choice-long":
+        import choice_long
+        return choice_long.metadata(n)
     if sid == "guess":
         import guess
         return guess.metadata(n)

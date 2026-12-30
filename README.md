@@ -45,3 +45,6 @@ Stills for checking: `python3 render.py still stills 1.6 9.4 25.6`.
 - `pics.py`: about 200 pictures from Microsoft Fluent Emoji (MIT license, https://github.com/microsoft/fluentui-emoji),
   downloaded from npm by `setup.sh` into `pics/`.
 - `count-it`, `what-comes-next` and `marathon` ended on 2026-12-31 (`until` in config.json).
+- `choice.py` + `stories.py`: What Should Pebble Do? Shorts (Tuesday, Saturday). 24 small moments about kindness, good habits and
+  safety. To add one, write it as data in `stories.py` and put its name in KIND, HABIT or THIRD and in WORDS.
+- `choice_long.py`: the same 24 moments in one 16:9 video.

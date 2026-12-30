@@ -34,7 +34,9 @@ TOPICS = {
 }
 # round things that all have the same shadow
 ROUND = set("apple orange lemon mango kiwi coconut peach blueberries cookie donut potato onion tomato globe basketball soccer-ball sun moon balloon piano door notebook mirror".split()) | {"soccer ball"}
-EXTRA = "honey-pot bone glass-of-milk egg spider-web nest-with-eggs droplet=water mushroom"
+EXTRA = """honey-pot bone glass-of-milk egg spider-web nest-with-eggs droplet=water mushroom
+toothbrush soap sponge bubbles wastebasket cup-with-straw adhesive-bandage wrapped-gift potted-plant sparkles candy lollipop
+chocolate-bar pot-of-food rescue-workers-helmet cooking dog-face droplet leafy-green speech-balloon drum books"""
 
 
 def _parse(s):
@@ -56,7 +58,7 @@ _c, _d = {}, {}
 def get():
     names = sorted(set(NAME) | {w.partition("=")[0] for w in EXTRA.split()})
     os.makedirs(DIR, exist_ok=True)
-    if all(os.path.exists(os.path.join(DIR, n + ".png")) for n in NAME):
+    if all(os.path.exists(os.path.join(DIR, n + ".png")) for n in names):
         print("pictures ready"); return
     js = """const {Resvg}=require("@resvg/resvg-js"),fs=require("fs"),j=require("@iconify-json/fluent-emoji/icons.json");
 const a=JSON.parse(process.argv[2]),out=process.argv[3];const w=j.width||32,h=j.height||32;

@@ -24,7 +24,7 @@ import render as R
 from art import NAVY, WHITE, arr, glow, hexc, msto, pattern, peb, rich, sticker, surf
 
 W, H = 1920, 1080
-SERIES = ("marathon", "playtime", "iq-quiz")
+SERIES = ("marathon", "playtime", "iq-quiz", "choice-long")
 BAND = 218
 # band color, its dark end, background light, background dark
 THEMES = [("#FF4D6D", "#E02B50", "#3DB8FF", "#0B62D6"), ("#FF8A1F", "#F06A00", "#A07BFF", "#4B27C9"),
@@ -255,13 +255,25 @@ def iq_quiz(cr, n):
         header(th, "HOW MANY ", iq.many(k).upper() + "?")
 
 
+def choices(cr, n):
+    """One moment, two answers: share the cookies or eat them all?"""
+    th = (n + 2) % len(THEMES)
+    base(cr, th)
+    for x, col, k in ((60, ("#D9FBE3", "#7BDC6A"), 1), (980, ("#FFD9DF", "#FF7A8F"), 0)):
+        panel(cr, x, 290, 880, 700, *col)
+        st(cr, lambda c: (peb(c, x + 250, 730, 1.95, "cheer", "side", (.4, 0)), msto(c, x + 655, 640, .56, "happy" if k else "sad")))
+        st(cr, lambda c: [pics.draw(c, "cookie", 190, px, 885) for px in ((x + 250, x + 610) if k else (x + 160, x + 345))], 12)
+    header(th, "GOOD ", "CHOICE?")
+    mark(960, 620, "?", 105)
+
+
 # ---------------------------------------------------------------- output
 def draw(sid, n):
     """Colors and layouts come back together after 30 weeks; then the picture is mirrored, so 60 weeks all differ."""
     mirror = (n - 1) // 30 % 2 == 1
     s, cr = surf(W, H)
     LABELS.clear()
-    {"marathon": marathon, "playtime": playtime, "iq-quiz": iq_quiz}[sid](cr, n)
+    {"marathon": marathon, "playtime": playtime, "iq-quiz": iq_quiz, "choice-long": choices}[sid](cr, n)
     if mirror:
         flat = np.ascontiguousarray(arr(s)[:, ::-1])
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H, bytearray(flat.tobytes()), W * 4)
