@@ -1,0 +1,672 @@
+{
+  "updated_utc": "2027-01-02T05:52:47Z",
+  "channel_id": "UCXz8SVTtE7r3RTsmi6ktwZQ",
+  "category_id": 27,
+  "privacy": "public",
+  "episodes": [
+    {
+      "series": "marathon",
+      "episode": 2,
+      "title": "Puzzle Marathon #2 🧩 Find the Odd One & Count with Pebble and Msto | Kids Brain Games",
+      "description": "Puzzle Marathon #2: 36 picture puzzles in a row with Pebble and Msto the fox!\nFind the odd one out and count the pictures, from easy to hard.\n\nNo reading and no talking: just look, count and have fun. Made for kids ages 4 to 8.\nPause any time if your child needs more time.\n\n0:00 Let's go!\n0:05 Easy puzzles\n1:48 Medium puzzles\n4:06 Hard puzzles\n7:02 You did it!\n\nNew Puzzle Marathon every Saturday, and a new puzzle Short every day on Puzzle Pebbles.\n\n#puzzlesforkids #oddoneout #countingforkids #kidsgames #brainteasers",
+      "tags": [
+        "puzzles for kids",
+        "kids puzzle marathon",
+        "odd one out",
+        "find the odd one out",
+        "counting for kids",
+        "how many",
+        "brain games for kids",
+        "visual puzzles",
+        "preschool learning",
+        "kindergarten games",
+        "kids learning video",
+        "puzzle pebbles",
+        "pebble and msto"
+      ],
+      "seconds": 428.1,
+      "levels": 36,
+      "video": "marathon-002.mp4",
+      "publish_at_utc": "2026-12-26T14:00:00Z",
+      "rev": 3,
+      "format": "long",
+      "bytes": 42403209,
+      "thumbnail": "marathon-002.jpg"
+    },
+    {
+      "series": "what-comes-next",
+      "episode": 3,
+      "title": "Pattern Puzzles for Kids 🍦🧁❤️ Find What Comes Next! #3 | Puzzle Pebbles",
+      "description": "What Comes Next? #3: three pattern puzzles with Pebble. Look at the pictures and find what comes next before the timer runs out!\n\n🟢 Level 1 (easy): finish the pattern\n🟠 Level 2 (medium): finish the pattern\n🔴 Level 3 (hard): finish the pattern\n\nSay the pattern out loud together, like 'apple, star, apple, star...'. Pause the video if you need more time.\nNo reading needed: made for kids ages 4 to 8.\n\nAnswers for grown-ups: Level 1: ice cream, Level 2: cupcake, Level 3: heart\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #patterns #puzzlesforkids #brainteasers #kidslearning",
+      "tags": [
+        "patterns for kids",
+        "what comes next",
+        "pattern puzzle",
+        "finish the pattern",
+        "kids brain games",
+        "puzzles for kids",
+        "preschool learning",
+        "kindergarten math",
+        "logic for kids",
+        "kids games",
+        "puzzle pebbles",
+        "pebble"
+      ],
+      "levels": [
+        {
+          "unit": "AB",
+          "answer": "ice cream"
+        },
+        {
+          "unit": "ABC",
+          "answer": "cupcake"
+        },
+        {
+          "unit": "AABC",
+          "answer": "heart"
+        }
+      ],
+      "video": "what-comes-next-003.mp4",
+      "publish_at_utc": "2026-12-26T16:00:00Z",
+      "rev": 2,
+      "format": "short",
+      "bytes": 4657546
+    },
+    {
+      "series": "odd-one-out",
+      "episode": 5,
+      "title": "Spot It Fast! 🐥⭐🐟 Odd One Out Puzzle #5 for Kids | Puzzle Pebbles",
+      "description": "Puzzle #5: three quick picture puzzles with Pebble! Find the one that is different before the timer runs out.\n\n🟢 Level 1 (easy): chicks\n🟠 Level 2 (medium): stars\n🔴 Level 3 (hard): fish\n\nPause the video if your child needs more time, then count how many you found together.\nNo reading needed: just look closely and spot it. Made for kids ages 4 to 8.\n\nAnswers for grown-ups:\nLevel 1: row 2, column 1 (a different color)\nLevel 2: row 1, column 2 (upside down)\nLevel 3: row 3, column 4 (missing its top fin)\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #oddoneout #puzzlesforkids #kidsgames #brainteasers",
+      "tags": [
+        "odd one out",
+        "find the odd one out",
+        "spot the odd one out",
+        "puzzles for kids",
+        "kids puzzle",
+        "picture puzzle",
+        "visual puzzle",
+        "brain teasers for kids",
+        "preschool games",
+        "kindergarten games",
+        "kids games",
+        "puzzle pebbles",
+        "pebble",
+        "chicks puzzle",
+        "stars puzzle",
+        "fish puzzle"
+      ],
+      "levels": [
+        {
+          "kind": "chick",
+          "odd": "color",
+          "answer": "Level 1: row 2, column 1 (a different color)"
+        },
+        {
+          "kind": "star",
+          "odd": "upside",
+          "answer": "Level 2: row 1, column 2 (upside down)"
+        },
+        {
+          "kind": "fish",
+          "odd": "nofin",
+          "answer": "Level 3: row 3, column 4 (missing its top fin)"
+        }
+      ],
+      "video": "odd-one-out-005.mp4",
+      "publish_at_utc": "2026-12-28T16:00:00Z",
+      "rev": 3,
+      "format": "short",
+      "bytes": 4592878
+    },
+    {
+      "series": "count-it",
+      "episode": 4,
+      "title": "Counting Challenge 🍦🚗❤️ Can You Count Them All? #4 | Puzzle Pebbles",
+      "description": "Count It! #4: three counting puzzles with Pebble. Count the pictures before the timer runs out!\n\n🟢 Level 1 (easy): how many ice creams?\n🟠 Level 2 (medium): how many cars?\n🔴 Level 3 (hard): how many hearts?\n\nPoint at each picture and count out loud together. Pause the video if you need more time.\nNo reading needed: made for kids ages 4 to 8.\n\nAnswers for grown-ups: Level 1: 5, Level 2: 6, Level 3: 9\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #counting #countingforkids #puzzlesforkids #learnnumbers",
+      "tags": [
+        "counting for kids",
+        "count with me",
+        "how many",
+        "counting game",
+        "learn to count",
+        "numbers for kids",
+        "puzzles for kids",
+        "preschool learning",
+        "kindergarten math",
+        "kids games",
+        "puzzle pebbles",
+        "pebble",
+        "count the ice creams",
+        "count the cars",
+        "count the hearts"
+      ],
+      "levels": [
+        {
+          "kind": "icecream",
+          "answer": 5
+        },
+        {
+          "kind": "car",
+          "answer": 6
+        },
+        {
+          "kind": "heart",
+          "answer": 9
+        }
+      ],
+      "video": "count-it-004.mp4",
+      "publish_at_utc": "2026-12-29T16:00:00Z",
+      "rev": 2,
+      "format": "short",
+      "bytes": 4957994
+    },
+    {
+      "series": "playtime",
+      "episode": 2,
+      "title": "Playtime with Pebble and Msto 🦊 Fun Games for Kids, No Talking #2 | Puzzle Pebbles",
+      "description": "Playtime #2: Pebble and Msto the fox play 5 learning games together: hide and seek, pass the ball, where's the ball?, build a tower, pop the balloons.\n\nCount along, watch closely and remember where the ball is. No talking and no music, just playful sounds. Made for kids ages 3 to 8.\nPause any time to play along.\n\n0:00 Let's play!\n0:05 Hide and Seek\n1:23 Pass the Ball\n2:17 Where's the Ball?\n3:24 Build a Tower\n4:14 Pop the Balloons\n5:06 Great playing!\n\nNew Playtime every Wednesday, a Kids IQ Quiz every Saturday and a new puzzle or story Short six days a week on Puzzle Pebbles.\n\n#kidsgames #hideandseek #playtime #counting #cartoonsforkids",
+      "tags": [
+        "kids games",
+        "hide and seek for kids",
+        "games for kids",
+        "pebble and msto",
+        "playtime for kids",
+        "counting for kids",
+        "memory game for kids",
+        "cups game for kids",
+        "balloon pop for kids",
+        "no talking videos for kids",
+        "calm videos for toddlers",
+        "preschool learning",
+        "kindergarten games",
+        "puzzle pebbles",
+        "pebble"
+      ],
+      "seconds": 312.5,
+      "levels": 21,
+      "video": "playtime-002.mp4",
+      "publish_at_utc": "2026-12-30T14:00:00Z",
+      "rev": 4,
+      "format": "long",
+      "bytes": 30212831,
+      "thumbnail": "playtime-002.jpg"
+    },
+    {
+      "series": "what-comes-next",
+      "episode": 4,
+      "title": "Look and Think! 🚗🐟☂️ What Comes Next? Kids Brain Game #4 | Puzzle Pebbles",
+      "description": "What Comes Next? #4: three pattern puzzles with Pebble. Look at the pictures and find what comes next before the timer runs out!\n\n🟢 Level 1 (easy): finish the pattern\n🟠 Level 2 (medium): finish the pattern\n🔴 Level 3 (hard): finish the pattern\n\nSay the pattern out loud together, like 'apple, star, apple, star...'. Pause the video if you need more time.\nNo reading needed: made for kids ages 4 to 8.\n\nAnswers for grown-ups: Level 1: car, Level 2: fish, Level 3: umbrella\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #patterns #puzzlesforkids #brainteasers #kidslearning",
+      "tags": [
+        "patterns for kids",
+        "what comes next",
+        "pattern puzzle",
+        "finish the pattern",
+        "kids brain games",
+        "puzzles for kids",
+        "preschool learning",
+        "kindergarten math",
+        "logic for kids",
+        "kids games",
+        "puzzle pebbles",
+        "pebble"
+      ],
+      "levels": [
+        {
+          "unit": "AB",
+          "answer": "car"
+        },
+        {
+          "unit": "ABC",
+          "answer": "fish"
+        },
+        {
+          "unit": "ABAC",
+          "answer": "umbrella"
+        }
+      ],
+      "video": "what-comes-next-004.mp4",
+      "publish_at_utc": "2026-12-30T16:00:00Z",
+      "rev": 2,
+      "format": "short",
+      "bytes": 4772004
+    },
+    {
+      "series": "odd-one-out",
+      "episode": 6,
+      "title": "Find the Odd One Out! ☂️🍄🧁 Puzzle #6 for Kids | Puzzle Pebbles",
+      "description": "Puzzle #6: three quick picture puzzles with Pebble! Find the one that is different before the timer runs out.\n\n🟢 Level 1 (easy): umbrellas\n🟠 Level 2 (medium): mushrooms\n🔴 Level 3 (hard): cupcakes\n\nPause the video if your child needs more time, then count how many you found together.\nNo reading needed: just look closely and spot it. Made for kids ages 4 to 8.\n\nAnswers for grown-ups:\nLevel 1: row 1, column 2 (a different color)\nLevel 2: row 4, column 1 (no dots)\nLevel 3: row 4, column 5 (no sprinkles)\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #oddoneout #puzzlesforkids #kidsgames #brainteasers",
+      "tags": [
+        "odd one out",
+        "find the odd one out",
+        "spot the odd one out",
+        "puzzles for kids",
+        "kids puzzle",
+        "picture puzzle",
+        "visual puzzle",
+        "brain teasers for kids",
+        "preschool games",
+        "kindergarten games",
+        "kids games",
+        "puzzle pebbles",
+        "pebble",
+        "umbrellas puzzle",
+        "mushrooms puzzle",
+        "cupcakes puzzle"
+      ],
+      "levels": [
+        {
+          "kind": "umbrella",
+          "odd": "color",
+          "answer": "Level 1: row 1, column 2 (a different color)"
+        },
+        {
+          "kind": "mushroom",
+          "odd": "nodots",
+          "answer": "Level 2: row 4, column 1 (no dots)"
+        },
+        {
+          "kind": "cupcake",
+          "odd": "nosprinkles",
+          "answer": "Level 3: row 4, column 5 (no sprinkles)"
+        }
+      ],
+      "video": "odd-one-out-006.mp4",
+      "publish_at_utc": "2026-12-31T16:00:00Z",
+      "rev": 3,
+      "format": "short",
+      "bytes": 4132920
+    },
+    {
+      "series": "guess",
+      "episode": 1,
+      "title": "Guess the Fruit by Its Shadow! 🍓 Quiz for Kids | Puzzle Pebbles",
+      "description": "Guess the fruit! Look at the shadow, think for 3 seconds, and say the name out loud with Pebble.\n\nFive quick rounds that help kids look closely, think and learn English words.\nNo talking and no music, just playful sounds. Made for kids ages 3 to 8.\n\nAnswers for grown-ups: watermelon, banana, pineapple, cherries, strawberry\n\nNew guessing games every week on Puzzle Pebbles.\n\n#shorts #guessthefruit #quizforkids #kidslearning #puzzlesforkids",
+      "tags": [
+        "guess the fruit",
+        "guess the fruit quiz",
+        "fruit quiz for kids",
+        "fruit names for kids",
+        "quiz for kids",
+        "guessing game for kids",
+        "guess the picture",
+        "kids learning videos",
+        "preschool learning",
+        "kindergarten learning",
+        "english vocabulary for kids",
+        "puzzle pebbles",
+        "watermelon",
+        "banana",
+        "pineapple",
+        "cherries",
+        "strawberry"
+      ],
+      "levels": [
+        "watermelon",
+        "banana",
+        "pineapple",
+        "cherries",
+        "strawberry"
+      ],
+      "video": "guess-001.mp4",
+      "publish_at_utc": "2027-01-01T16:00:00Z",
+      "rev": 1,
+      "format": "short",
+      "bytes": 4110234
+    },
+    {
+      "series": "iq-quiz",
+      "episode": 1,
+      "title": "Kids IQ Quiz #1 🧠 60 Fun Picture Questions with Answers | Puzzle Pebbles",
+      "description": "Kids IQ Quiz #1: 60 picture questions with Pebble and Msto the fox, from easy to hard!\n\nFind the shadow, spot what is different, count, add, finish the pattern, remember what is missing and find what goes together.\nEvery question has a short thinking time, then the answer. No talking and no music, just playful sounds. Made for kids ages 4 to 8.\n\n0:00 Let's go!\n0:04 Easy questions\n3:17 Medium questions\n6:57 Hard questions\n10:53 You did it!\n\nPause any time if your child needs more time. New Kids IQ Quiz every Saturday.\n\n#quizforkids #kidsiq #brainteasers #puzzlesforkids #kidslearning",
+      "tags": [
+        "kids iq quiz",
+        "quiz for kids",
+        "iq test for kids",
+        "brain teasers for kids",
+        "kids general knowledge",
+        "picture quiz for kids",
+        "guess the picture",
+        "odd one out",
+        "what comes next",
+        "counting for kids",
+        "brain games for kids",
+        "preschool learning",
+        "kindergarten learning",
+        "educational videos for kids",
+        "puzzle pebbles"
+      ],
+      "seconds": 657.8,
+      "levels": 60,
+      "video": "iq-quiz-001.mp4",
+      "publish_at_utc": "2027-01-02T14:00:00Z",
+      "rev": 1,
+      "format": "long",
+      "bytes": 37749459,
+      "thumbnail": "iq-quiz-001.jpg"
+    },
+    {
+      "series": "choice",
+      "episode": 1,
+      "title": "What Should Pebble Do? 🍪🧸⛑️ Share, Tidy Up & Helmet On | Good Habits for Kids",
+      "description": "What should Pebble do? Look at the two pictures, pick the good choice in 3 seconds, and see what happens!\n\nIn this one: sharing cookies, tidying up the toys, wearing a helmet.\n\nLittle stories with Pebble and Msto the fox that help kids learn kindness, good habits and staying safe.\nNo talking and no music, just playful sounds. Made for kids ages 3 to 8.\n\nFor grown-ups: pause and ask, \"What would you do?\"\n\n#shorts #goodhabits #kindnessforkids #kidslearning #preschool",
+      "tags": [
+        "what should pebble do",
+        "good habits for kids",
+        "kindness for kids",
+        "manners for kids",
+        "good choices for kids",
+        "which one is right",
+        "social skills for kids",
+        "preschool learning",
+        "kindergarten learning",
+        "kids learning videos",
+        "puzzle pebbles",
+        "share",
+        "tidy up",
+        "helmet on"
+      ],
+      "levels": [
+        "share",
+        "tidy",
+        "helmet"
+      ],
+      "video": "choice-001.mp4",
+      "publish_at_utc": "2027-01-02T16:00:00Z",
+      "rev": 1,
+      "format": "short",
+      "bytes": 4233188
+    },
+    {
+      "series": "odd-one-out",
+      "episode": 7,
+      "title": "Can You Spot the Odd One? ⭐🐟🐥 3 Levels, Easy to Hard | Puzzle Pebbles #7",
+      "description": "Puzzle #7: three quick picture puzzles with Pebble! Find the one that is different before the timer runs out.\n\n🟢 Level 1 (easy): stars\n🟠 Level 2 (medium): fish\n🔴 Level 3 (hard): chicks\n\nPause the video if your child needs more time, then count how many you found together.\nNo reading needed: just look closely and spot it. Made for kids ages 4 to 8.\n\nAnswers for grown-ups:\nLevel 1: row 3, column 3 (a different color)\nLevel 2: row 2, column 3 (facing the other way)\nLevel 3: row 5, column 1 (sleeping)\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #oddoneout #puzzlesforkids #kidsgames #brainteasers",
+      "tags": [
+        "odd one out",
+        "find the odd one out",
+        "spot the odd one out",
+        "puzzles for kids",
+        "kids puzzle",
+        "picture puzzle",
+        "visual puzzle",
+        "brain teasers for kids",
+        "preschool games",
+        "kindergarten games",
+        "kids games",
+        "puzzle pebbles",
+        "pebble",
+        "stars puzzle",
+        "fish puzzle",
+        "chicks puzzle"
+      ],
+      "levels": [
+        {
+          "kind": "star",
+          "odd": "color",
+          "answer": "Level 1: row 3, column 3 (a different color)"
+        },
+        {
+          "kind": "fish",
+          "odd": "flip",
+          "answer": "Level 2: row 2, column 3 (facing the other way)"
+        },
+        {
+          "kind": "chick",
+          "odd": "sleepy",
+          "answer": "Level 3: row 5, column 1 (sleeping)"
+        }
+      ],
+      "video": "odd-one-out-007.mp4",
+      "publish_at_utc": "2027-01-04T16:00:00Z",
+      "rev": 3,
+      "format": "short",
+      "bytes": 4003345
+    },
+    {
+      "series": "choice",
+      "episode": 2,
+      "title": "Help a Friend or Not? ☔🪥🧸 What Should Pebble Do? | Kindness and Manners for Kids",
+      "description": "What should Pebble do? Look at the two pictures, pick the good choice in 3 seconds, and see what happens!\n\nIn this one: sharing an umbrella, brushing teeth, giving back a lost toy.\n\nLittle stories with Pebble and Msto the fox that help kids learn kindness, good habits and staying safe.\nNo talking and no music, just playful sounds. Made for kids ages 3 to 8.\n\nFor grown-ups: pause and ask, \"What would you do?\"\n\n#shorts #goodhabits #kindnessforkids #kidslearning #preschool",
+      "tags": [
+        "what should pebble do",
+        "good habits for kids",
+        "kindness for kids",
+        "manners for kids",
+        "good choices for kids",
+        "which one is right",
+        "social skills for kids",
+        "preschool learning",
+        "kindergarten learning",
+        "kids learning videos",
+        "puzzle pebbles",
+        "help a friend",
+        "brush your teeth",
+        "give it back"
+      ],
+      "levels": [
+        "rain",
+        "brush",
+        "back"
+      ],
+      "video": "choice-002.mp4",
+      "publish_at_utc": "2027-01-05T16:00:00Z",
+      "rev": 1,
+      "format": "short",
+      "bytes": 4889235
+    },
+    {
+      "series": "playtime",
+      "episode": 3,
+      "title": "Let's Play! 🎈 Pebble and Msto Games: Hide and Seek, Balloons & More #3 | Puzzle Pebbles",
+      "description": "Playtime #3: Pebble and Msto the fox play 5 learning games together: build a tower, pop the balloons, where's the ball?, pass the ball, hide and seek.\n\nCount along, watch closely and remember where the ball is. No talking and no music, just playful sounds. Made for kids ages 3 to 8.\nPause any time to play along.\n\n0:00 Let's play!\n0:05 Build a Tower\n0:54 Pop the Balloons\n1:47 Where's the Ball?\n2:54 Pass the Ball\n3:45 Hide and Seek\n5:15 Great playing!\n\nNew Playtime every Wednesday, a Kids IQ Quiz every Saturday and a new puzzle or story Short six days a week on Puzzle Pebbles.\n\n#kidsgames #hideandseek #playtime #counting #cartoonsforkids",
+      "tags": [
+        "kids games",
+        "hide and seek for kids",
+        "games for kids",
+        "pebble and msto",
+        "playtime for kids",
+        "counting for kids",
+        "memory game for kids",
+        "cups game for kids",
+        "balloon pop for kids",
+        "no talking videos for kids",
+        "calm videos for toddlers",
+        "preschool learning",
+        "kindergarten games",
+        "puzzle pebbles",
+        "pebble"
+      ],
+      "seconds": 321.1,
+      "levels": 21,
+      "video": "playtime-003.mp4",
+      "publish_at_utc": "2027-01-06T14:00:00Z",
+      "rev": 4,
+      "format": "long",
+      "bytes": 30809085,
+      "thumbnail": "playtime-003.jpg"
+    },
+    {
+      "series": "guess",
+      "episode": 2,
+      "title": "Guess the Animal Up Close! 🦁 Zoom Quiz for Kids | Puzzle Pebbles",
+      "description": "Guess the animal! Look at the close-up, think for 3 seconds, and say the name out loud with Pebble.\n\nFive quick rounds that help kids look closely, think and learn English words.\nNo talking and no music, just playful sounds. Made for kids ages 3 to 8.\n\nAnswers for grown-ups: camel, kangaroo, monkey, zebra, rhino\n\nNew guessing games every week on Puzzle Pebbles.\n\n#shorts #guesstheanimal #quizforkids #kidslearning #puzzlesforkids",
+      "tags": [
+        "guess the animal",
+        "guess the animal quiz",
+        "animal quiz for kids",
+        "animal names for kids",
+        "quiz for kids",
+        "guessing game for kids",
+        "guess the picture",
+        "kids learning videos",
+        "preschool learning",
+        "kindergarten learning",
+        "english vocabulary for kids",
+        "puzzle pebbles",
+        "camel",
+        "kangaroo",
+        "monkey",
+        "zebra",
+        "rhino"
+      ],
+      "levels": [
+        "camel",
+        "kangaroo",
+        "monkey",
+        "zebra",
+        "rhino"
+      ],
+      "video": "guess-002.mp4",
+      "publish_at_utc": "2027-01-06T16:00:00Z",
+      "rev": 1,
+      "format": "short",
+      "bytes": 4704045
+    },
+    {
+      "series": "odd-one-out",
+      "episode": 8,
+      "title": "Odd One Out Challenge 🚗🍎☂️ Kids Picture Puzzle #8 | Puzzle Pebbles",
+      "description": "Puzzle #8: three quick picture puzzles with Pebble! Find the one that is different before the timer runs out.\n\n🟢 Level 1 (easy): cars\n🟠 Level 2 (medium): apples\n🔴 Level 3 (hard): umbrellas\n\nPause the video if your child needs more time, then count how many you found together.\nNo reading needed: just look closely and spot it. Made for kids ages 4 to 8.\n\nAnswers for grown-ups:\nLevel 1: row 2, column 1 (a different color)\nLevel 2: row 2, column 2 (has a bite)\nLevel 3: row 1, column 3 (handle curls the other way)\n\nNew puzzles every day on Puzzle Pebbles.\n\n#shorts #oddoneout #puzzlesforkids #kidsgames #brainteasers",
+      "tags": [
+        "odd one out",
+        "find the odd one out",
+        "spot the odd one out",
+        "puzzles for kids",
+        "kids puzzle",
+        "picture puzzle",
+        "visual puzzle",
+        "brain teasers for kids",
+        "preschool games",
+        "kindergarten games",
+        "kids games",
+        "puzzle pebbles",
+        "pebble",
+        "cars puzzle",
+        "apples puzzle",
+        "umbrellas puzzle"
+      ],
+      "levels": [
+        {
+          "kind": "car",
+          "odd": "color",
+          "answer": "Level 1: row 2, column 1 (a different color)"
+        },
+        {
+          "kind": "apple",
+          "odd": "bite",
+          "answer": "Level 2: row 2, column 2 (has a bite)"
+        },
+        {
+          "kind": "umbrella",
+          "odd": "hookflip",
+          "answer": "Level 3: row 1, column 3 (handle curls the other way)"
+        }
+      ],
+      "video": "odd-one-out-008.mp4",
+      "publish_at_utc": "2027-01-07T16:00:00Z",
+      "rev": 3,
+      "format": "short",
+      "bytes": 4238769
+    },
+    {
+      "series": "guess",
+      "episode": 3,
+      "title": "Guess the Hidden Vehicle! 🚗 Quiz for Kids | Puzzle Pebbles",
+      "description": "Guess the vehicle! Watch the tiles disappear, think for 3 seconds, and say the name out loud with Pebble.\n\nFive quick rounds that help kids look closely, think and learn English words.\nNo talking and no music, just playful sounds. Made for kids ages 3 to 8.\n\nAnswers for grown-ups: bus, ambulance, train, motorcycle, airplane\n\nNew guessing games every week on Puzzle Pebbles.\n\n#shorts #guessthevehicle #quizforkids #kidslearning #puzzlesforkids",
+      "tags": [
+        "guess the vehicle",
+        "guess the vehicle quiz",
+        "vehicle quiz for kids",
+        "vehicle names for kids",
+        "quiz for kids",
+        "guessing game for kids",
+        "guess the picture",
+        "kids learning videos",
+        "preschool learning",
+        "kindergarten learning",
+        "english vocabulary for kids",
+        "puzzle pebbles",
+        "bus",
+        "ambulance",
+        "train",
+        "motorcycle",
+        "airplane"
+      ],
+      "levels": [
+        "bus",
+        "ambulance",
+        "train",
+        "motorcycle",
+        "airplane"
+      ],
+      "video": "guess-003.mp4",
+      "publish_at_utc": "2027-01-08T16:00:00Z",
+      "rev": 1,
+      "format": "short",
+      "bytes": 5026390
+    },
+    {
+      "series": "iq-quiz",
+      "episode": 2,
+      "title": "Can You Answer All 60? 🧠 Kids Brain Quiz #2, Easy to Hard | Puzzle Pebbles",
+      "description": "Kids IQ Quiz #2: 60 picture questions with Pebble and Msto the fox, from easy to hard!\n\nFind the shadow, spot what is different, count, add, finish the pattern, remember what is missing and find what goes together.\nEvery question has a short thinking time, then the answer. No talking and no music, just playful sounds. Made for kids ages 4 to 8.\n\n0:00 Let's go!\n0:04 Easy questions\n3:17 Medium questions\n6:53 Hard questions\n10:50 You did it!\n\nPause any time if your child needs more time. New Kids IQ Quiz every Saturday.\n\n#quizforkids #kidsiq #brainteasers #puzzlesforkids #kidslearning",
+      "tags": [
+        "kids iq quiz",
+        "quiz for kids",
+        "iq test for kids",
+        "brain teasers for kids",
+        "kids general knowledge",
+        "picture quiz for kids",
+        "guess the picture",
+        "odd one out",
+        "what comes next",
+        "counting for kids",
+        "brain games for kids",
+        "preschool learning",
+        "kindergarten learning",
+        "educational videos for kids",
+        "puzzle pebbles"
+      ],
+      "seconds": 654.2,
+      "levels": 60,
+      "video": "iq-quiz-002.mp4",
+      "publish_at_utc": "2027-01-09T14:00:00Z",
+      "rev": 1,
+      "format": "long",
+      "bytes": 37836812,
+      "thumbnail": "iq-quiz-002.jpg"
+    },
+    {
+      "series": "choice",
+      "episode": 3,
+      "title": "Pick the Good One! 🩹🧼🚦 Care for a Friend, Wash Your Hands & Stop at Red | Good Choices for Kids",
+      "description": "What should Pebble do? Look at the two pictures, pick the good choice in 3 seconds, and see what happens!\n\nIn this one: helping a friend who is hurt, washing before eating, waiting at the red light.\n\nLittle stories with Pebble and Msto the fox that help kids learn kindness, good habits and staying safe.\nNo talking and no music, just playful sounds. Made for kids ages 3 to 8.\n\nFor grown-ups: pause and ask, \"What would you do?\"\n\n#shorts #goodhabits #kindnessforkids #kidslearning #preschool",
+      "tags": [
+        "what should pebble do",
+        "good habits for kids",
+        "kindness for kids",
+        "manners for kids",
+        "good choices for kids",
+        "which one is right",
+        "social skills for kids",
+        "preschool learning",
+        "kindergarten learning",
+        "kids learning videos",
+        "puzzle pebbles",
+        "care for a friend",
+        "wash your hands",
+        "stop at red"
+      ],
+      "levels": [
+        "bandage",
+        "wash",
+        "street"
+      ],
+      "video": "choice-003.mp4",
+      "publish_at_utc": "2027-01-09T16:00:00Z",
+      "rev": 1,
+      "format": "short",
+      "bytes": 3968982
+    }
+  ]
+}
